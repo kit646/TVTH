@@ -1,0 +1,718 @@
+{
+  "section": "lien-ket-cau",
+  "title": "Xác định phép liên kết câu",
+  "items": [
+    {
+      "id": 1,
+      "passage": "Dân ta đã đánh đổ các xiềng xích thực dân gần 100 năm nay để xây dựng nên nước Việt Nam độc lập. Dân ta lại đánh đổ chế độ quân chủ mấy mươi thế kỉ mà lập nên chế độ dân chủ cộng hòa.",
+      "author": "Hồ Chí Minh",
+      "linkTypes": [
+        "Lặp cấu trúc"
+      ],
+      "highlights": [
+        "Dân ta đã đánh đổ",
+        "để xây dựng nên",
+        "Dân ta lại đánh đổ",
+        "mà lập nên"
+      ],
+      "explanation": "Cấu trúc lặp: Dân ta – VN – BN1 – BN2.",
+      "source": "image"
+    },
+    {
+      "id": 2,
+      "passage": "Pháp lệnh này có hiệu lực thi hành từ ngày công bố. Những quy định trước đây trái với pháp lệnh này đều bãi bỏ.",
+      "author": "",
+      "linkTypes": [
+        "Lặp từ ngữ"
+      ],
+      "highlights": [
+        "Pháp lệnh này",
+        "pháp lệnh này"
+      ],
+      "explanation": "Lặp cụm từ “pháp lệnh này”.",
+      "source": "image"
+    },
+    {
+      "id": 3,
+      "passage": "Ông Tám Xẻo Đước chết làm cho quân giặc khiếp sợ. Sự hy sinh của ông khiến cho đồng bào quyết tâm hơn.",
+      "author": "Anh Đức",
+      "linkTypes": [
+        "Thế đồng nghĩa"
+      ],
+      "highlights": [
+        "chết",
+        "Sự hy sinh"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 4,
+      "passage": "Nguyễn Ái Quốc gặp Lênin qua luận cương về vấn đề dân tộc và thuộc địa là cái mốc lịch sử cực kì quan trọng. Từ đó cách mạng Việt Nam gắn liền với cách mạng thế giới.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết ngữ"
+      ],
+      "highlights": [
+        "Từ đó"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 5,
+      "passage": "Cóc chết bỏ nhái mồ côi\nChẫu ngồi chẫu khóc: chàng ôi là chàng\nỄnh ương đánh lệnh đã vang\nTiền đâu mà trả nợ làng, ngóe ơi!",
+      "author": "",
+      "linkTypes": [
+        "Liên tưởng đồng loại"
+      ],
+      "highlights": [
+        "Cóc",
+        "nhái",
+        "Chẫu",
+        "chàng",
+        "Ễnh ương",
+        "ngóe"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 6,
+      "passage": "Nạn nhân nằm bất tỉnh. Hung thủ đã tẩu thoát.",
+      "author": "",
+      "linkTypes": [
+        "Tuyến tính"
+      ],
+      "highlights": [
+        "Nạn nhân nằm bất tỉnh",
+        "Hung thủ đã tẩu thoát"
+      ],
+      "explanation": "Phép tuyến tính (trật tự trước – sau).",
+      "source": "image"
+    },
+    {
+      "id": 7,
+      "passage": "Trong như tiếng hạc bay qua\nĐục như tiếng suối mới sa nửa vời.",
+      "author": "Nguyễn Du",
+      "linkTypes": [
+        "Đối trái nghĩa"
+      ],
+      "highlights": [
+        "Trong",
+        "Đục"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 8,
+      "passage": "Công trình nghiên cứu đầu tiên về cá biển ở nước ta là Pellegrin vào năm 1905. Tuy nhiên, nghiên cứu khoa học nghề cá một cách toàn diện hệ thống được mở đầu cùng với sự ra đời của Viện Hải Dương học Đông Dương – Nha Trang vào 1922.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết từ"
+      ],
+      "highlights": [
+        "Tuy nhiên"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 9,
+      "passage": "Triệu thị Trinh 19 tuổi đứng dậy diệt thù. Nguyễn Huệ 18 tuổi phất cao cờ đào khởi nghĩa.",
+      "author": "",
+      "linkTypes": [
+        "Liên tưởng đồng loại"
+      ],
+      "highlights": [
+        "Triệu thị Trinh",
+        "Nguyễn Huệ"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 10,
+      "passage": "Sau khi mở cửa phòng mổ, đèn bật sáng trưng. Bác sĩ đang rửa tay, thay áo. Các y tá lăng xăng chạy đi chạy lại.",
+      "author": "",
+      "linkTypes": [
+        "Liên tưởng định vị"
+      ],
+      "highlights": [
+        "phòng mổ",
+        "Bác sĩ",
+        "y tá"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 11,
+      "passage": "Biết người, biết mình, trăm trận, trăm thắng. Ta không biết địch mà cũng không biết ta thì đánh trận nào thua trận ấy.",
+      "author": "Tôn Tử",
+      "linkTypes": [
+        "Đối phủ định"
+      ],
+      "highlights": [
+        "Biết",
+        "không biết"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 12,
+      "passage": "Suốt một năm đầu, y là một ông thầy rất tận tâm. Y soạn bài, giảng bài, chấm bài rất kỹ càng.",
+      "author": "Nam Cao",
+      "linkTypes": [
+        "Liên tưởng từ tổng thể đến bộ phận"
+      ],
+      "highlights": [
+        "tận tâm",
+        "soạn bài",
+        "giảng bài",
+        "chấm bài"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 13,
+      "passage": "Đẹp và được yêu, đó mới chỉ là đàn bà. Xấu và biết làm cho người ta yêu đó mới là nữ hoàng.",
+      "author": "Béc-be-đô-nơ-vin-li",
+      "linkTypes": [
+        "Lặp cấu trúc"
+      ],
+      "highlights": [
+        "và",
+        "đó mới chỉ là",
+        "đó mới là"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 14,
+      "passage": "Ăn ở với nhau được đứa con lên hai thì chồng chết. Cách mấy tháng sau đứa con lên sài bỏ đi, để chị ở lại một mình.",
+      "author": "Nguyễn Khải",
+      "linkTypes": [
+        "Tuyến tính"
+      ],
+      "highlights": [
+        "chồng chết",
+        "Cách mấy tháng sau",
+        "đứa con lên sài bỏ đi"
+      ],
+      "explanation": "Trật tự trước – sau.",
+      "source": "image"
+    },
+    {
+      "id": 15,
+      "passage": "Biết rất rõ về tôi, địch quyết bắt tôi khuất phục. Nhưng tôi quyết giữ vững lập trường chiến đấu của mình.",
+      "author": "Nguyễn Đức Thuận",
+      "linkTypes": [
+        "Nối kết từ"
+      ],
+      "highlights": [
+        "Nhưng"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 16,
+      "passage": "Phụ nữ lại càng cần phải học. Đây là lúc chị em phải cố gắng để kịp nam giới.",
+      "author": "Hồ Chí Minh",
+      "linkTypes": [
+        "Thế đồng nghĩa"
+      ],
+      "highlights": [
+        "Phụ nữ",
+        "chị em"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 17,
+      "passage": "Ai vạch cho tôi sai lầm, đó là thầy của tôi\nAi chỉ cho tôi sai trái, đó là bạn của tôi\nAi phỉnh nịnh tôi, thì đó là kẻ thù của tôi.",
+      "author": "Tôn Tử",
+      "linkTypes": [
+        "Lặp cấu trúc"
+      ],
+      "highlights": [
+        "Ai",
+        "tôi",
+        "đó là",
+        "thì đó là",
+        "của tôi"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 18,
+      "passage": "Trong vườn đêm ấy nhiều trăng quá\nÁnh sáng tuôn đầy các lối đi",
+      "author": "Xuân Diệu",
+      "linkTypes": [
+        "Liên tưởng định vị"
+      ],
+      "highlights": [
+        "Trong vườn",
+        "trăng",
+        "Ánh sáng"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 19,
+      "passage": "Những chiếc giỏ xe chở đầy hoa phượng\nEm chở mùa hè của tôi đi đâu...",
+      "author": "",
+      "linkTypes": [
+        "Thế đồng nghĩa ngữ cảnh"
+      ],
+      "highlights": [
+        "hoa phượng",
+        "mùa hè"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 20,
+      "passage": "Nguyễn Trãi dành một đoạn khá dài để nói lên ý chí diệt thù, cứu nước của Lê Lợi. Hình như ông muốn nói lên thật đầy đủ và nêu lên tấm gương sáng, đức kiên trì của lãnh tụ nghĩa quân.",
+      "author": "",
+      "linkTypes": [
+        "Thế đồng nghĩa"
+      ],
+      "highlights": [
+        "Lê Lợi",
+        "lãnh tụ nghĩa quân"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 21,
+      "passage": "Đối với người, ai làm lợi cho nhân dân, cho Tổ quốc ta đều là bạn. Bất kì ai làm gì có hại cho nhân dân và Tổ quốc ta tức là kẻ thù. Đối với mình, những tư tương và hành động có lợi ích cho Tổ quốc, cho đồng bào là bạn. Những tư tưởng và hành động có hại cho Tổ quốc và đồng bào là kẻ thù.",
+      "author": "",
+      "linkTypes": [
+        "Đối trái nghĩa"
+      ],
+      "highlights": [
+        "làm lợi",
+        "bạn",
+        "có hại",
+        "kẻ thù",
+        "có lợi ích"
+      ],
+      "explanation": "Ảnh gốc bị cắt nhẹ ở dòng đáp án cuối trang (vẫn đọc được “Đối trái nghĩa (…)”) và không tô màu từ trong đoạn.",
+      "source": "image"
+    },
+    {
+      "id": 22,
+      "passage": "Từ đó nhân dân ta càng cực khổ, nghèo nàn. Kết quả là cuối năm ngoái sang đầu năm nay, từ Quảng Trị đến Bắc Kì, hơn hai triệu đồng bào ta bị chết đói.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết ngữ"
+      ],
+      "highlights": [
+        "Kết quả là"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 23,
+      "passage": "Thế mà hơn 80 năm nay, bọn thực dân Pháp lợi dụng lá cờ tự do, bình đẳng, bác ái, đến cướp nước ta, áp bức đồng bào ta. Hành động của chúng là trái hẳn với nhân đạo và chính nghĩa.",
+      "author": "",
+      "linkTypes": [
+        "Liên tưởng tổng thể"
+      ],
+      "highlights": [
+        "Hành động của chúng"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 24,
+      "passage": "Dễ trăm lần không dân cũng chịu\nKhó vạn lần dân liệu cũng xong.",
+      "author": "Hồ Chí Minh",
+      "linkTypes": [
+        "Đối trái nghĩa"
+      ],
+      "highlights": [
+        "Dễ",
+        "Khó"
+      ],
+      "explanation": "Cặp từ trái nghĩa: Dễ – Khó (trong ảnh chỉ tô từ “Khó”).",
+      "source": "image"
+    },
+    {
+      "id": 25,
+      "passage": "Phát súng nổ. Em bé từ lưng trâu ngã lăn xuống.",
+      "author": "Anh Đức",
+      "linkTypes": [
+        "Tuyến tính"
+      ],
+      "highlights": [
+        "Phát súng nổ",
+        "Em bé từ lưng trâu ngã lăn xuống"
+      ],
+      "explanation": "Trật tự trước – sau.",
+      "source": "image"
+    },
+    {
+      "id": 26,
+      "passage": "Anh Trỗi mất rồi. Ta không có cảm giác là một người đã chết. Cái không khí căm thù và cảm tình của những người đang sống, đang đấu tranh sôi nổi vô cùng.",
+      "author": "",
+      "linkTypes": [
+        "Tuyến tính"
+      ],
+      "highlights": [
+        "Anh Trỗi mất rồi",
+        "Ta không có cảm giác là một người đã chết",
+        "những người đang sống, đang đấu tranh sôi nổi vô cùng"
+      ],
+      "explanation": "Quan hệ tương phản; kết quả – nguyên nhân.",
+      "source": "image"
+    },
+    {
+      "id": 27,
+      "passage": "Hạnh phúc xuất phát từ tình thương. Nhưng không phải tình thương chung chung.",
+      "author": "Hà Huy Giáp",
+      "linkTypes": [
+        "Nối kết từ"
+      ],
+      "highlights": [
+        "Nhưng"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 28,
+      "passage": "Thành công đến với chúng ta không dễ dàng chút nào. Nó đòi hỏi ở chúng ta tinh thần chịu đựng gian khổ, khắc phục khó khăn.",
+      "author": "",
+      "linkTypes": [
+        "Thế đại từ"
+      ],
+      "highlights": [
+        "Nó"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 29,
+      "passage": "Nguyễn Du căm ghét sự “thay trắng đổi đen” của đồng tiền. Tác giả “Truyện Kiều” lên án cả một xã hội phong kiến thối nát chạy theo ma lực của đồng tiền.",
+      "author": "",
+      "linkTypes": [
+        "Thế đồng nghĩa"
+      ],
+      "highlights": [
+        "Nguyễn Du",
+        "Tác giả “Truyện Kiều”"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 30,
+      "passage": "Đối với những người như ngài, phép nước ngặt lắm. Nhưng biết ngài là người có nghĩa khí, tôi muốn châm chước ít nhiều.",
+      "author": "Nguyễn Tuân",
+      "linkTypes": [
+        "Nối kết từ"
+      ],
+      "highlights": [
+        "Nhưng"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 31,
+      "passage": "Người quân tử hòa thuận và không a dua. Kẻ tiểu nhân thì a dua nhưng không hòa thuận.",
+      "author": "Khổng Tử",
+      "linkTypes": [
+        "Đối trái nghĩa"
+      ],
+      "highlights": [
+        "Người quân tử",
+        "Kẻ tiểu nhân"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 32,
+      "passage": "Lời nói nào bạn kiềm chế được là nô lệ của bạn. Lời nói nào buột miệng thốt ra sẽ là kẻ sai khiến bạn.",
+      "author": "S.Gaphit",
+      "linkTypes": [
+        "Lặp cấu trúc"
+      ],
+      "highlights": [
+        "Lời nói nào",
+        "của bạn"
+      ],
+      "explanation": "Lặp cấu trúc câu song hành: Lời nói nào … là … bạn.",
+      "source": "image"
+    },
+    {
+      "id": 33,
+      "passage": "Người đáng nói với mà không nói là bỏ hoài người. Người không đáng nói với mà nói là phí mất lời.",
+      "author": "",
+      "linkTypes": [
+        "Đối phủ định"
+      ],
+      "highlights": [
+        "Người đáng nói",
+        "Người không đáng nói"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 34,
+      "passage": "Một công ty nếu muốn phát đạt lâu dài cũng cần tạo nên bản sắc văn hóa riêng của mình. Các nhà lãnh đạo công ty ở nước ngoài và cả ở Việt Nam ta cũng ý thức điều này từ lâu.",
+      "author": "",
+      "linkTypes": [
+        "Thế đại từ"
+      ],
+      "highlights": [
+        "này"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 35,
+      "passage": "Phiên tòa xét xử gây được sự chú ý đặc biệt của dư luận nên có khá đông người đến dự. Họ là những người bà con làng xóm của Thuận, có cả những người đã sống cùng anh em Thuận từ thuở ấu thơ.",
+      "author": "ANTG, 07/2006",
+      "linkTypes": [
+        "Thế đại từ"
+      ],
+      "highlights": [
+        "Họ"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 36,
+      "passage": "Nguyễn Du đã cho thấy rõ tất cả bọn chúng là một lũ vô tài, vô trách nhiệm, vô lương tâm. Hơn thế nữa, là một lũ ác bá, tham ô, dâm dục, chỉ biết đồng tiền là trên hết.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết ngữ"
+      ],
+      "highlights": [
+        "Hơn thế nữa"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 37,
+      "passage": "Sau Tết Nguyên đán là thời gian thích nhất ở rừng. Cây cối đều nhú lộc non. Rừng xanh ngắt và ẩm ướt.",
+      "author": "Nguyễn Huy Thiệp",
+      "linkTypes": [
+        "Liên tưởng định vị"
+      ],
+      "highlights": [
+        "ở rừng",
+        "Cây cối",
+        "lộc non",
+        "Rừng xanh ngắt"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 38,
+      "passage": "Ông Diểu bóp cò. Tiếng súng dữ dội đến nỗi đàn khỉ lặng đi dễ đến một phút. Con khỉ đực buông tay ngã nhào xuống đất nặng nề.",
+      "author": "Nguyễn Huy Thiệp",
+      "linkTypes": [
+        "Tuyến tính"
+      ],
+      "highlights": [
+        "Ông Diểu bóp cò",
+        "Tiếng súng dữ dội",
+        "Con khỉ đực buông tay ngã nhào xuống đất nặng nề"
+      ],
+      "explanation": "Trật tự trước – sau.",
+      "source": "image"
+    },
+    {
+      "id": 39,
+      "passage": "Sống thanh bạch, không gia sản, tiền bạc, chẳng có gì đáng mà mang đi. Song, cái ông để lại thì hết sức cao quý, bổ ích như câu chuyện ông đã từng kể tôi nghe và một số bạn bè về một loài sinh vật có chất plasmid.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết từ"
+      ],
+      "highlights": [
+        "Song"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 40,
+      "passage": "Giống lan gì cũng có một vài chậu. Tiểu kiều, Đại kiều, Nhất điểm, Loạn điểm…",
+      "author": "",
+      "linkTypes": [
+        "Liên tưởng bộ phận"
+      ],
+      "highlights": [
+        "Giống lan",
+        "Tiểu kiều, Đại kiều, Nhất điểm, Loạn điểm…"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 41,
+      "passage": "Cái áo ấy có hai công dụng. Vừa để nó mặc, vừa để nó đắp.",
+      "author": "",
+      "linkTypes": [
+        "Liên tưởng bộ phận"
+      ],
+      "highlights": [
+        "hai công dụng",
+        "mặc",
+        "đắp"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 42,
+      "passage": "Tôi còn phải mang cờ lên lúc mười giờ. Cho nên, mọi người phải chờ tôi.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết ngữ"
+      ],
+      "highlights": [
+        "Cho nên"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 43,
+      "passage": "Nhưng vị khách không phải người Italia. Đó là một nhà học giả Ba Lan.",
+      "author": "",
+      "linkTypes": [
+        "Thế đại từ"
+      ],
+      "highlights": [
+        "Đó"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 44,
+      "passage": "Chim thích bay ngược gió. Cá giỏi bơi ưa lội ngược dòng.",
+      "author": "",
+      "linkTypes": [
+        "Lặp cấu trúc"
+      ],
+      "highlights": [
+        "bay ngược gió",
+        "lội ngược dòng"
+      ],
+      "explanation": "Lặp cấu trúc song hành giữa hai câu.",
+      "source": "image"
+    },
+    {
+      "id": 45,
+      "passage": "Trong tay một người siêng năng, nọc rắn cũng có ích. Trong tay một kẻ lười biếng, mật ong cũng thành tai vạ.",
+      "author": "",
+      "linkTypes": [
+        "Lặp cấu trúc"
+      ],
+      "highlights": [
+        "Trong tay một người siêng năng",
+        "cũng có ích",
+        "Trong tay một kẻ lười biếng",
+        "cũng thành tai vạ"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 46,
+      "passage": "Pháp luật bảo vệ quyền thừa kế. Thừa kế là sự chuyển dịch di sản của người chết cho người còn sống.",
+      "author": "",
+      "linkTypes": [
+        "Lặp từ ngữ"
+      ],
+      "highlights": [
+        "thừa kế",
+        "Thừa kế"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 47,
+      "passage": "Đồng dùng làm dây dẫn điện, bạc để mạ các đồ dùng, vàng dùng làm trang sức. Kim loại thật có ích.",
+      "author": "",
+      "linkTypes": [
+        "Liên tưởng tổng thể"
+      ],
+      "highlights": [
+        "Đồng",
+        "bạc",
+        "vàng",
+        "Kim loại"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 48,
+      "passage": "Sinh viên Việt Nam, dù theo học ngành nghề gì, đều phải dành thì giờ học tập, rèn luyện để nói, viết thành thạo tiếng Việt và Việt văn. Bởi lẽ, đối với những người dân nặng tình yêu nước, Tổ quốc không chỉ là lãnh thổ, chính quyền mà Tổ quốc còn là tiếng nói, chữ viết.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết ngữ"
+      ],
+      "highlights": [
+        "Bởi lẽ"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 49,
+      "passage": "Hai đứa trẻ cũng có bộ mặt giống như mẹ. Cả ba mẹ con không ai cười.",
+      "author": "Trần Mai Nam",
+      "linkTypes": [
+        "Liên tưởng tổng thể"
+      ],
+      "highlights": [
+        "Hai đứa trẻ",
+        "mẹ",
+        "Cả ba mẹ con"
+      ],
+      "explanation": "",
+      "source": "image"
+    },
+    {
+      "id": 50,
+      "passage": "Từ tiếng Việt không biến đổi hình thái. Chẳng hạn, từ “ăn” có thể được dùng cho số ít, số nhiều, cho quá khứ, hiện tại và tương lai.",
+      "author": "",
+      "linkTypes": [
+        "Nối kết ngữ"
+      ],
+      "highlights": [
+        "Chẳng hạn"
+      ],
+      "explanation": "",
+      "source": "image"
+    }
+  ]
+}

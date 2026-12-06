@@ -1,0 +1,406 @@
+{
+  "section": "cau-sai",
+  "title": "Xác định lỗi và sửa lỗi câu",
+  "items": [
+    {
+      "id": 1,
+      "question": "Ở châu Úc, diện tích ngô giảm một nửa nhưng năng suất lại tăng gấp đôi…Tổng sản lượng nhờ thế tăng gần gấp đôi.",
+      "errorType": "Sai logic",
+      "fix": "Ở châu Úc, diện tích ngô giảm một nửa nhưng năng suất lại tăng gấp đôi… Tổng sản lượng nhờ thế được giữ nguyên.",
+      "note": "Trong ảnh ghi rút gọn: ... Tổng sản lượng nhờ thế được giữ nguyên.",
+      "source": "image"
+    },
+    {
+      "id": 2,
+      "question": "Anh ta đóng cửa xe ô tô lại, ngồi vào trước vô lăng và nổ máy phóng đi.",
+      "errorType": "Sai logic",
+      "fix": "Anh ta ngồi vào trước vô lăng, đóng cửa xe ô tô lại và nổ máy phóng đi.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 3,
+      "question": "Ở Trong toàn bộ truyện Kiều của Nguyễn Du đã miêu tả một cách sâu sắc xã hội phong kiến.",
+      "errorType": "Chập cấu trúc",
+      "fix": "Ở trong toàn bộ truyện Kiều của mình, Nguyễn Du đã miêu tả một cách sâu sắc xã hội phong kiến.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 4,
+      "question": "Qua bài báo của anh viết về những tiêu cực đã nảy sinh trong huyện.",
+      "errorType": "Thiếu cụm chủ - vị",
+      "fix": "Bài báo của anh đã viết về những tiêu cực nảy sinh trong huyện.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 5,
+      "question": "Tình cảm của anh đối với chúng tôi.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Tình cảm của anh đối với chúng tôi rất chân thành.",
+      "note": "Trong ảnh ghi rút gọn: ...rất chân thành",
+      "source": "image"
+    },
+    {
+      "id": 6,
+      "question": "Chúng ta, những học sinh dưới mái trường xã hội chủ nghĩa.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Chúng ta là những học sinh dưới mái trường xã hội chủ nghĩa.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 7,
+      "question": "Vì muốn Từ Hải làm quan trong triều, nên đã mắc mưu Hồ Tôn Hiến.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Vì Kiều muốn Từ Hải làm quan trong triều, nên nàng đã mắc mưu Hồ Tôn Hiến.",
+      "note": "Thiếu chủ ngữ ở 2 vế câu ghép",
+      "source": "image"
+    },
+    {
+      "id": 8,
+      "question": "Qua truyện Kiều kể lại cuộc đời đau khổ của người con gái có tài sắc.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Qua truyện Kiều, Nguyễn Du đã kể lại cuộc đời đau khổ của người con gái có tài sắc.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 9,
+      "question": "Với tấm lòng nhân đạo của Nguyễn Du đã xót thương cho số phận của nàng Kiều.",
+      "errorType": "Chập cấu trúc",
+      "fix": "Với tấm lòng nhân đạo của mình, Nguyễn Du đã xót thương cho số phận của nàng Kiều.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 10,
+      "question": "Trong truyện Sơn Tinh Thủy Tinh đã thể hiện lòng tin tưởng của mình",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Trong truyện Sơn Tinh Thủy Tinh, nhân dân đã thể hiện lòng tin tưởng của mình.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 11,
+      "question": "Qua nhân vật chị Dậu đã cho ta thấy rõ những đức tính cao đẹp đó.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Nhân vật chị Dậu đã cho ta thấy rõ những đức tính cao đẹp đó.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 12,
+      "question": "Qua ba tháng rèn luyện đã nâng cao trình độ của học viên.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Qua ba tháng rèn luyện, giảng viên đã nâng cao trình độ của học viên.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 13,
+      "question": "Dưới ánh sáng của nghị quyết 6 đã giúp ta nhận thấy rõ những sai sót cũ để khắc phục.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Ánh sáng của nghị quyết 6 đã giúp ta nhận thấy rõ những sai sót cũ để khắc phục.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 14,
+      "question": "Trong tình hình kinh tế hiện tại đòi hỏi chúng ta phải kiên quyết xóa bỏ quan liêu bao cấp.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Tình hình kinh tế hiện tại đòi hỏi chúng ta phải kiên quyết xóa bỏ quan liêu bao cấp.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 15,
+      "question": "Trước những tổn thất nặng nề buộc đế quốc Mĩ phải kí hiệp ước Pa-ri rút quân về nước.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Trước những tổn thất nặng nề, đế quốc Mĩ buộc phải kí hiệp ước Pa-ri rút quân về nước.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 16,
+      "question": "Thông qua nhân vật chị Sứ đã phản ánh tinh thần anh hùng, bất khuất của phụ nữ miền Nam.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Thông qua nhân vật chị Sứ, tác giả đã phản ánh tinh thần anh hùng, bất khuất của phụ nữ miền Nam.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 17,
+      "question": "Do những điều kiện kinh tế xã hội nào đã tạo nên những thế mạnh nói trên?",
+      "errorType": "Sai quan hệ từ",
+      "fix": "Những điều kiện kinh tế xã hội nào đã tạo nên những thế mạnh nói trên?",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 18,
+      "question": "Cặp mắt long lanh của Thái Văn A mà Xuân Miễn gọi là mắt thần canh biển.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Cặp mắt long lanh của Thái Văn A được Xuân Miễn gọi là mắt thần canh biển.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 19,
+      "question": "Nguyễn Đình Chiểu, nhà thi sĩ mù yêu nước của dân tộc Việt Nam.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Nguyễn Đình Chiểu là nhà thi sĩ mù yêu nước của dân tộc Việt Nam.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 20,
+      "question": "Nguyễn Viết Xuân, người anh hùng liệt sĩ nổi tiếng với câu nói còn vang mãi trên trận địa: “Nhằm thẳng quân thù mà bắn”.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Nguyễn Viết Xuân là người anh hùng liệt sĩ nổi tiếng với câu nói còn vang mãi trên trận địa: “Nhằm thẳng quân thù mà bắn”.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 21,
+      "question": "Thành Cổ, mà nay mang tên Thị xã Quảng Trị, điểm dừng chân đầu tiên của Nguyễn Hoàng.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Thành Cổ, mà nay mang tên Thị xã Quảng Trị, là điểm dừng chân đầu tiên của Nguyễn Hoàng.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 22,
+      "question": "Những học sinh được trường khen thưởng cuối năm về thành tích xuất sắc trong học tập, lao động.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Những học sinh ấy đã được trường khen thưởng cuối năm về thành tích xuất sắc trong học tập, lao động.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 23,
+      "question": "Tất cả những đoàn viên học lớp bồi dưỡng chính trị do đoàn trường tổ chức trong ba tháng nhằm xác định cho đoàn viên nhiệm vụ của thanh niên trong giai đoạn mới.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Tất cả những đoàn viên học lớp bồi dưỡng chính trị do đoàn trường tổ chức trong ba tháng đã xác định được nhiệm vụ của thanh niên trong giai đoạn mới.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 24,
+      "question": "Với những niềm tự hào đã làm cho chúng tôi rất phấn khởi.",
+      "errorType": "Thiếu cụm chủ - vị",
+      "fix": "Những niềm tự hào ấy đã làm cho chúng tôi rất phấn khởi.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 25,
+      "question": "Bằng trí tuệ sắc bén và thông minh của người lao động đã đấu tranh chống lễ giáo bảo thủ lạc hậu.",
+      "errorType": "Chập cấu trúc",
+      "fix": "Bằng trí tuệ sắc bén và thông minh của mình, người lao động đã đấu tranh chống lễ giáo bảo thủ lạc hậu.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 26,
+      "question": "Truyền thống đấu tranh của người phụ nữ Việt Nam ngày càng mạnh mẽ và sôi nổi khắp nơi.",
+      "errorType": "Không tương hợp về nghĩa",
+      "fix": "Phong trào đấu tranh của người phụ nữ Việt Nam ngày càng mạnh mẽ và sôi nổi khắp nơi.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 27,
+      "question": "Hình ảnh chị Dậu mà Ngô Tất Tố khắc họa trong tác phẩm “Tắt đèn” ngày xưa là bản chất của người phụ nữ.",
+      "errorType": "Không tương hợp về nghĩa",
+      "fix": "Hình ảnh chị Dậu mà Ngô Tất Tố khắc họa trong tác phẩm “Tắt đèn” ngày xưa là phẩm chất của người phụ nữ.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 28,
+      "question": "Thực tế khách quan cho ta thấy: thành công chỉ có thể có qua những lần rút kinh nghiệm, khắc phục từ những thất bại bước đầu.",
+      "errorType": "Dùng sai hư từ",
+      "fix": "Thực tế khách quan cho ta thấy: thành công chỉ có thể có qua những lần rút kinh nghiệm từ những thất bại bước đầu và khắc phục chúng.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 29,
+      "question": "Vì phong trào ba đảm đang phát triển sôi nổi khắp nơi, nên chị em phụ nữ của chúng ta đã đóng góp thành tích to lớn vào công cuộc đấu tranh chống ngoại xâm, xây dựng Tổ quốc giàu mạnh.",
+      "errorType": "Sai quan hệ từ",
+      "fix": "Nhờ phong trào ba đảm đang phát triển sôi nổi khắp nơi, nên chị em phụ nữ của chúng ta đã có cơ hội đóng góp thành tích to lớn vào công cuộc đấu tranh chống ngoại xâm, xây dựng Tổ quốc giàu mạnh.",
+      "note": "Dùng sai quan hệ từ trong câu ghép",
+      "source": "image"
+    },
+    {
+      "id": 30,
+      "question": "Với tất cả những hiểu biết của anh và bạn bè đồng trang lứa, đều có chung nhận xét là cuộc sống ở ký túc xá còn nhiều khó khăn quá.",
+      "errorType": "Chập cấu trúc",
+      "fix": "Với tất cả những hiểu biết của mình, anh và bạn bè đồng trang lứa đều có chung nhận xét là cuộc sống ở ký túc xá còn nhiều khó khăn quá.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 31,
+      "question": "Qua phong trào hành động vì người nghèo do Đài truyền hình Việt Nam tổ chức cho thấy tinh thần lá lành đùm lá rách của con người Việt Nam.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Phong trào hành động vì người nghèo do Đài truyền hình Việt Nam tổ chức cho thấy tinh thần lá lành đùm lá rách của con người Việt Nam.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 32,
+      "question": "Qua sự việc vàng tăng chóng mặt đến từng phút khiến nhiều người phân vân không biết quyết định mua hay bán vào lúc này.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Sự việc vàng tăng chóng mặt đến từng phút khiến nhiều người phân vân không biết quyết định mua hay bán vào lúc này.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 33,
+      "question": "Mark Zuckerberg là người sáng lập ra mạng facebook đó là trang mạng xã hội được nhiều người sử dụng nhất thế giới.",
+      "errorType": "Chập cấu trúc",
+      "fix": "Mark Zuckerberg là người sáng lập ra mạng facebook, trang mạng xã hội được nhiều người sử dụng nhất thế giới.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 34,
+      "question": "Tháng 12/2006, Vietnam Airlines từng yêu cầu hai hành khách là Nguyễn Thái Sơn, trú tại Tây Hồ Hà Nội và Lâm Tấn Ngạn, trú tại quận 12, TPHCM.",
+      "errorType": "Thiếu bổ ngữ",
+      "fix": "Tháng 12/2006, Vietnam Airlines từng yêu cầu hai hành khách là Nguyễn Thái Sơn, trú tại Tây Hồ Hà Nội và Lâm Tấn Ngạn, trú tại quận 12, TPHCM nộp phạt do hành vi dọa có bom trên máy bay.",
+      "note": "Thiếu bổ ngữ (phần vị ngữ)",
+      "source": "image"
+    },
+    {
+      "id": 35,
+      "question": "Cân nhắc những điều kiện của hợp đồng khiến cho Ban giám đốc quyết định lựa chọn phương án thứ nhất.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Việc cân nhắc những điều kiện của hợp đồng khiến cho Ban giám đốc quyết định lựa chọn phương án thứ nhất.",
+      "note": "Thiếu (danh từ - cụm danh từ làm) chủ ngữ",
+      "source": "image"
+    },
+    {
+      "id": 36,
+      "question": "Một người đi trên chiếc Kia Forte quay được cảnh đoàn siêu xe chạy trên đường cao tốc cách đây khoảng một tháng và xuất hiện trên mạng tuần trước.",
+      "errorType": "Sai trật tự sắp đặt các thành phần",
+      "fix": "Cảnh đoàn siêu xe chạy trên đường cao tốc cách đây khoảng một tháng được quay lại bởi một người đi trên chiếc Kia Forte và xuất hiện trên mạng tuần trước.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 37,
+      "question": "Ý chí tự lập của anh trong mọi hoàn cảnh, dù là hoàn cảnh bình thường hay éo le.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Ý chí tự lập của anh có trong mọi hoàn cảnh, dù là hoàn cảnh bình thường hay éo le.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 38,
+      "question": "Nhân dịp tôi đến cơ quan để xác minh lại một số chi tiết của câu chuyện trên báo.",
+      "errorType": "Thiếu cụm chủ - vị",
+      "fix": "Tôi đến cơ quan để xác minh lại một số chi tiết của câu chuyện trên báo.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 39,
+      "question": "Đang là Phó Chủ tịch kiêm Trưởng ban Công an, chỉ vì bênh em gái, mà em gái Nẫm lại là chúa hay cậy thế gào làng ăn vạ.",
+      "errorType": "Thiếu cụm chủ - vị",
+      "fix": "Đang là Phó Chủ tịch kiêm Trưởng ban Công an, chỉ vì bênh em gái, mà em gái Nẫm lại là chúa hay cậy thế gào làng ăn vạ, Nẫm đã bị cách chức.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 40,
+      "question": "Kết hợp với công an tỉnh bạn, cả ba tên cướp đã bị bắt cách nơi chúng gây án hơn 1000km.",
+      "errorType": "Sai quy chiếu",
+      "fix": "Kết hợp với công an tỉnh bạn, CATPHCM đã bắt cả ba tên cướp cách nơi chúng gây án hơn 1000km.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 41,
+      "question": "Là một sinh viên mới bước vào trường, ngay từ ngày đầu đã khiến tôi bị phân tán tư tưởng.",
+      "errorType": "Thiếu chủ ngữ",
+      "fix": "Là một sinh viên mới bước vào trường, ngay từ ngày đầu, tôi đã bị phân tán tư tưởng.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 42,
+      "question": "Đây là bộ phim chống gián điệp Liên Xô nổi tiếng.",
+      "errorType": "Sai trật tự từ",
+      "fix": "Đây là bộ phim chống gián điệp nổi tiếng của Liên Xô.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 43,
+      "question": "Hôm nay, chúng ta tổ chức trọng thể lễ kỷ niệm ngày mất lần thứ 52 của Bác Hồ kính yêu.",
+      "errorType": "Sai trật tự sắp đặt các thành phần",
+      "fix": "Hôm nay, chúng ta tổ chức trọng thể lễ kỷ niệm lần thứ 52 ngày mất của Bác Hồ kính yêu.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 44,
+      "question": "Do lượng mưa năm nay kéo dài nên đã gây nhiều thiệt hại cho vụ mùa.",
+      "errorType": "Không tương hợp về nghĩa",
+      "fix": "Do mùa mưa năm nay kéo dài nên nó đã gây nhiều thiệt hại cho vụ mùa.",
+      "note": "Trong ảnh câu đề có thêm từ “nó” (“nên nó đã gây…”); giữ nguyên đề theo PDF.",
+      "source": "image"
+    },
+    {
+      "id": 45,
+      "question": "Để các em học sinh có những ngày hè bổ ích nên địa phương đã tổ chức nhiều điểm sinh hoạt hè với nhiều hoạt động phong phú.",
+      "errorType": "Sai quan hệ từ",
+      "fix": "Để các em học sinh có những ngày hè bổ ích, địa phương đã tổ chức nhiều điểm sinh hoạt hè với nhiều hoạt động phong phú.",
+      "note": "Sai quan hệ từ trong câu ghép chỉ mục đích",
+      "source": "image"
+    },
+    {
+      "id": 46,
+      "question": "Anh bộ đội bị hai vết thương, một ở đùi, một ở Khe Sanh.",
+      "errorType": "Không tương hợp về nghĩa",
+      "fix": "Anh bộ đội bị hai vết thương, một ở đùi, một ở vai.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 47,
+      "question": "Trong lúc hàng nội địa đang bị tràn ngập bởi hàng ngoại.",
+      "errorType": "Thiếu cụm chủ - vị",
+      "fix": "Hàng nội địa đang bị chèn ép bởi hàng ngoại.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 48,
+      "question": "Chàng dũng sĩ vung gươm lao về phía con quái vật, miệng ngoác rộng nhe hàm răng nhọn hoắt.",
+      "errorType": "Chập cấu trúc",
+      "fix": "Chàng dũng sĩ vung gươm lao về phía trước, con quái vật ngoác rộng miệng nhe hàm răng nhọn hoắt.",
+      "note": "Chập cấu trúc (trong câu ghép). Trong ảnh câu đề viết “ngoác rộng miệng”; giữ nguyên đề theo PDF (“miệng ngoác rộng”).",
+      "source": "image"
+    },
+    {
+      "id": 49,
+      "question": "Là một viên chức bình thường, chai rượu ngoại đó có giá tương đương nửa tháng lương của chị Hà.",
+      "errorType": "Sai quy chiếu",
+      "fix": "Đối với một viên chức bình thường, chai rượu ngoại đó có giá tương đương nửa tháng lương của chị Hà.",
+      "note": "",
+      "source": "image"
+    },
+    {
+      "id": 50,
+      "question": "Siêu mẫu Lâm Chí Linh, người vừa tạo dựng tên tuổi với bộ phim Xích Bích.",
+      "errorType": "Thiếu vị ngữ",
+      "fix": "Siêu mẫu Lâm Chí Linh là người vừa tạo dựng tên tuổi với bộ phim Xích Bích.",
+      "note": "",
+      "source": "image"
+    }
+  ]
+}

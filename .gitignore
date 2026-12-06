@@ -1,0 +1,15 @@
+# Raw source materials & private screenshots
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.docx
+data/_raw/
+
+# Local agent skills & prompt drafts
+.agents/
+PROMPTS.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
