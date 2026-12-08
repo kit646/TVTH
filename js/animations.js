@@ -233,24 +233,11 @@ export function animateTabSwitch(panelEl, cardsListEl, onSwapContent) {
     return;
   }
 
-  tabTimeline = gsap.timeline({
-    onComplete: () => {
-      tabTimeline = null;
-      isSwappingOut = false;
-      if (cardsListEl) {
-        cardsListEl.style.minHeight = '';
-      }
-    },
-  });
-
   if (wasMidFadeOut) {
     // Already mid-fade-out from a rapid previous click: swap immediately without restarting fade-out
     onSwapContent();
     gsap.set(panelEl, { autoAlpha: 1, y: 0, clearProps: 'transform,opacity,visibility' });
-    const entranceTween = runCardsEntrance();
-    if (entranceTween) {
-      tabTimeline.add(entranceTween);
-    }
+    runCardsEntrance();
     return;
   }
 
@@ -259,28 +246,26 @@ export function animateTabSwitch(panelEl, cardsListEl, onSwapContent) {
   }
   isSwappingOut = true;
 
-  tabTimeline
-    .to(panelEl, {
-      autoAlpha: 0,
-      y: -12,
-      duration: 0.22,
-      ease: 'power2.in',
-      force3D: true,
-    })
-    .add(() => {
+  tabTimeline = gsap.timeline({
+    onComplete: () => {
+      tabTimeline = null;
       isSwappingOut = false;
       onSwapContent();
       if (cardsListEl) {
         cardsListEl.style.minHeight = '';
       }
-    })
-    .set(panelEl, { autoAlpha: 1, y: 0, clearProps: 'transform,opacity,visibility' })
-    .add(() => {
-      const entranceTween = runCardsEntrance();
-      if (entranceTween && tabTimeline) {
-        tabTimeline.add(entranceTween);
-      }
-    });
+      gsap.set(panelEl, { autoAlpha: 1, y: 0, clearProps: 'transform,opacity,visibility' });
+      runCardsEntrance();
+    },
+  });
+
+  tabTimeline.to(panelEl, {
+    autoAlpha: 0,
+    y: -12,
+    duration: 0.22,
+    ease: 'power2.in',
+    force3D: true,
+  });
 }
 
 export function setHighlightsImmediate(cardEl, open) {

@@ -1,9 +1,10 @@
 import { SECTIONS, renderIcon } from './sections.js';
-import { normalizeVi, gradeCauSai, gradeLienKetCau } from './grader.js';
+import { normalizeVi, computeEssayStats, gradeCauSai, gradeLienKetCau, gradeNghiLuan } from './grader.js';
 import {
   renderTabs,
   updateTabsSelection,
   renderFilterChips,
+  renderNghiLuanRubricBanner,
   renderCard,
   createCardElement,
   syncCardViewedBadge,
@@ -50,6 +51,7 @@ const dom = {
   clearSearchBtn: document.getElementById('clear-search-btn'),
   filterChips: document.getElementById('filter-chips'),
   resultsStatus: document.getElementById('results-status'),
+  rubricSlot: document.getElementById('rubric-slot'),
   cardsList: document.getElementById('cards-list'),
   modeStudyBtn: document.getElementById('mode-study-btn'),
   modePracticeBtn: document.getElementById('mode-practice-btn'),
@@ -202,9 +204,15 @@ function updatePracticeSummaryUI(sectionId) {
 
   const totalChecked = exact + close + wrong;
   dom.practiceSummary.hidden = totalChecked === 0;
-  dom.summaryExact.textContent = `Đúng: ${exact}`;
-  dom.summaryClose.textContent = `Gần đúng: ${close}`;
-  dom.summaryWrong.textContent = `Chưa đúng: ${wrong}`;
+  if (sectionId === 'nghi-luan') {
+    dom.summaryExact.textContent = `Tốt (≥7.5đ): ${exact}`;
+    dom.summaryClose.textContent = `Khá/TB: ${close}`;
+    dom.summaryWrong.textContent = `Cần thêm ý: ${wrong}`;
+  } else {
+    dom.summaryExact.textContent = `Đúng: ${exact}`;
+    dom.summaryClose.textContent = `Gần đúng: ${close}`;
+    dom.summaryWrong.textContent = `Chưa đúng: ${wrong}`;
+  }
 }
 
 function updateModeSwitchUI(sectionId) {
@@ -212,6 +220,10 @@ function updateModeSwitchUI(sectionId) {
   const mode = secState ? secState.mode : 'study';
   dom.modeStudyBtn.setAttribute('aria-pressed', mode === 'study' ? 'true' : 'false');
   dom.modePracticeBtn.setAttribute('aria-pressed', mode === 'practice' ? 'true' : 'false');
+
+  const isEssay = sectionId === 'nghi-luan';
+  dom.modeStudyBtn.querySelector('span:last-child').textContent = isEssay ? 'Xem dàn ý' : 'Xem đáp án';
+  dom.modePracticeBtn.querySelector('span:last-child').textContent = isEssay ? 'Viết & chấm điểm' : 'Tự nhập đáp án';
 }
 
 function getCategories(sectionId) {
@@ -219,7 +231,12 @@ function getCategories(sectionId) {
   if (!data) return [];
   const counts = new Map();
   for (const item of data.items) {
-    const cats = sectionId === 'cau-sai' ? [item.errorType] : item.linkTypes || [];
+    const cats =
+      sectionId === 'cau-sai'
+        ? [item.errorType]
+        : sectionId === 'lien-ket-cau'
+          ? item.linkTypes || []
+          : [item.category].filter(Boolean);
     for (const c of cats) {
       counts.set(c, (counts.get(c) || 0) + 1);
     }
@@ -242,23 +259,36 @@ function getFilteredItems(sectionId) {
     if (secState.filter !== 'all') {
       if (sectionId === 'cau-sai') {
         if (item.errorType !== secState.filter) return false;
-      } else {
+      } else if (sectionId === 'lien-ket-cau') {
         if (!(item.linkTypes || []).includes(secState.filter)) return false;
+      } else {
+        if (item.category !== secState.filter) return false;
       }
     }
 
     if (normQuery) {
-      const searchableParts =
-        sectionId === 'cau-sai'
-          ? [String(item.id), item.question, item.errorType, item.fix, item.note]
-          : [
-              String(item.id),
-              item.passage,
-              item.author,
-              ...(item.linkTypes || []),
-              ...(item.highlights || []),
-              item.explanation,
-            ];
+      let searchableParts;
+      if (sectionId === 'cau-sai') {
+        searchableParts = [String(item.id), item.question, item.errorType, item.fix, item.note];
+      } else if (sectionId === 'lien-ket-cau') {
+        searchableParts = [
+          String(item.id),
+          item.passage,
+          item.author,
+          ...(item.linkTypes || []),
+          ...(item.highlights || []),
+          item.explanation,
+        ];
+      } else {
+        searchableParts = [
+          String(item.id),
+          item.topic,
+          item.category,
+          item.sampleParagraph,
+          ...(item.outline || []).flatMap((s) => [s.title, ...(s.points || [])]),
+          ...(item.rubricItems || []).map((r) => r.label),
+        ];
+      }
       const haystack = normalizeVi(searchableParts.filter(Boolean).join(' '));
       if (!haystack.includes(normQuery)) return false;
     }
@@ -291,9 +321,14 @@ function updateToolbarButtons(sectionId, visibleItems) {
     allVisibleOpen ? 'eyeOff' : 'eye',
     16
   );
+  const isEssay = sectionId === 'nghi-luan';
   dom.toggleAllBtn.querySelector('.btn-label').textContent = allVisibleOpen
-    ? 'Ẩn tất cả đáp án'
-    : 'Hiện tất cả đáp án';
+    ? isEssay
+      ? 'Ẩn tất cả dàn ý'
+      : 'Ẩn tất cả đáp án'
+    : isEssay
+      ? 'Hiện tất cả dàn ý'
+      : 'Hiện tất cả đáp án';
 
   dom.restoreOrderBtn.hidden = !secState.isShuffled;
 }
@@ -303,7 +338,14 @@ function syncCardOpenDOM(cardEl, isOpen) {
   const toggleBtn = cardEl.querySelector('[data-action="toggle-answer"]');
   if (toggleBtn) {
     toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    toggleBtn.querySelector('span').textContent = isOpen ? 'Ẩn đáp án' : 'Xem đáp án';
+    const isEssay = state.activeSection === 'nghi-luan';
+    toggleBtn.querySelector('span').textContent = isOpen
+      ? isEssay
+        ? 'Ẩn dàn ý & mẫu'
+        : 'Ẩn đáp án'
+      : isEssay
+        ? 'Xem dàn ý & đoạn mẫu'
+        : 'Xem đáp án';
   }
 }
 
@@ -313,7 +355,16 @@ function syncCardPracticeDOM(cardEl, isPracticeOpen) {
   if (toggleBtn) {
     toggleBtn.setAttribute('aria-expanded', isPracticeOpen ? 'true' : 'false');
     const labelSpan = toggleBtn.querySelector('span:last-child');
-    if (labelSpan) labelSpan.textContent = isPracticeOpen ? 'Ẩn khung nhập' : 'Tự nhập đáp án';
+    const isEssay = state.activeSection === 'nghi-luan';
+    if (labelSpan) {
+      labelSpan.textContent = isPracticeOpen
+        ? isEssay
+          ? 'Ẩn khung viết'
+          : 'Ẩn khung nhập'
+        : isEssay
+          ? 'Viết & chấm điểm'
+          : 'Tự nhập đáp án';
+    }
   }
 }
 
@@ -420,6 +471,10 @@ function renderActiveSectionFull() {
 
   const categories = getCategories(sectionId);
   renderFilterChips(dom.filterChips, categories, secState.filter, data.items.length);
+  if (dom.rubricSlot) {
+    dom.rubricSlot.innerHTML =
+      sectionId === 'nghi-luan' ? renderNghiLuanRubricBanner(data.rubric) : '';
+  }
   updateModeSwitchUI(sectionId);
   updatePracticeSummaryUI(sectionId);
   updateProgressUI(sectionId);
@@ -521,10 +576,14 @@ function checkCardAnswer(cardEl) {
   const field2 = f2El ? f2El.value : '';
 
   const allCats = getCategories(sectionId).map((c) => c.name);
-  const result =
-    sectionId === 'cau-sai'
-      ? gradeCauSai(item, { errorTypeInput: field1, fixInput: field2 }, allCats)
-      : gradeLienKetCau(item, { linkTypeInput: field1, highlightsInput: field2 }, allCats);
+  let result;
+  if (sectionId === 'cau-sai') {
+    result = gradeCauSai(item, { errorTypeInput: field1, fixInput: field2 }, allCats);
+  } else if (sectionId === 'lien-ket-cau') {
+    result = gradeLienKetCau(item, { linkTypeInput: field1, highlightsInput: field2 }, allCats);
+  } else {
+    result = gradeNghiLuan(item, field1);
+  }
 
   secState.practiceData.set(id, { field1, field2, result });
   savePracticeData(sectionId, secState.practiceData);
@@ -546,7 +605,7 @@ function checkCardAnswer(cardEl) {
     updateProgressUI(sectionId);
   }
 
-  if (!secState.openIds.has(id)) {
+  if (sectionId !== 'nghi-luan' && !secState.openIds.has(id)) {
     secState.openIds.add(id);
     syncCardOpenDOM(cardEl, true);
     animateAnswerToggle(cardEl, true);
@@ -567,6 +626,9 @@ function clearCardPractice(cardEl) {
   const f2El = cardEl.querySelector('[data-field="field2"]');
   if (f1El) f1El.value = '';
   if (f2El) f2El.value = '';
+
+  const metricsEl = cardEl.querySelector('[data-essay-metrics]');
+  if (metricsEl) metricsEl.textContent = '0 từ · ~0 dòng · 0 đoạn';
 
   const feedbackEl = cardEl.querySelector('.practice-feedback');
   if (feedbackEl) {
@@ -850,6 +912,8 @@ function bindEvents() {
       const f2El = cardEl.querySelector('[data-field="field2"]');
       if (f1El) f1El.value = '';
       if (f2El) f2El.value = '';
+      const metricsEl = cardEl.querySelector('[data-essay-metrics]');
+      if (metricsEl) metricsEl.textContent = '0 từ · ~0 dòng · 0 đoạn';
       const feedbackEl = cardEl.querySelector('.practice-feedback');
       if (feedbackEl) {
         feedbackEl.innerHTML = '';
@@ -922,6 +986,14 @@ function bindEvents() {
     const next = { ...prev, [fieldEl.dataset.field]: fieldEl.value };
     secState.practiceData.set(id, next);
     savePracticeData(sectionId, secState.practiceData);
+
+    if (sectionId === 'nghi-luan' && fieldEl.dataset.field === 'field1') {
+      const metricsEl = cardEl.querySelector('[data-essay-metrics]');
+      if (metricsEl) {
+        const s = computeEssayStats(fieldEl.value);
+        metricsEl.textContent = `${s.wordCount} từ · ~${s.estimatedLines} dòng · ${s.paragraphCount} đoạn`;
+      }
+    }
   });
 
   dom.cardsList.addEventListener('keydown', (e) => {

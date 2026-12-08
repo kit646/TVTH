@@ -1,10 +1,10 @@
 # Ôn tập Tiếng Việt Thực Hành
 
-Website ôn tập môn **Tiếng Việt Thực Hành** (giao diện tĩnh HTML/CSS/JS thuần kết hợp GSAP 3 + Flip), gồm:
+Website ôn tập môn **Tiếng Việt Thực Hành** (giao diện tĩnh HTML/CSS/JS thuần kết hợp GSAP 3 + Flip), gồm đủ 3 phần:
 
 - **Câu sai** (`50` câu): xác định loại lỗi và sửa câu hoàn chỉnh.
 - **Liên kết câu** (`50` câu): nhận diện phép liên kết và các từ ngữ liên kết trong đoạn văn/thơ.
-- **Đoạn văn nghị luận**: tab đang khoá trạng thái *Sắp ra mắt*.
+- **Đoạn văn nghị luận** (`6` đề tài): dàn ý chi tiết 3 phần, đoạn văn mẫu tham khảo, và khung viết bài tự động chấm theo thang điểm 10 (`Cấu trúc 3đ · Nội dung 4đ · Trình bày 3đ`) chỉ rõ từng ý còn thiếu và lỗi trình bày.
 
 ## Tính năng chính
 

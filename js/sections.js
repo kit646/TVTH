@@ -22,9 +22,9 @@ export const SECTIONS = [
     label: 'Đoạn văn nghị luận',
     shortLabel: 'Nghị luận',
     icon: 'doc',
-    data: null,
-    enabled: false,
-    badge: 'Sắp ra mắt',
+    data: 'data/nghi-luan.json',
+    enabled: true,
+    searchPlaceholder: 'Tìm đề tài nghị luận, từ khoá dàn ý… (gõ không dấu vẫn ra)',
   },
 ];
 
@@ -49,6 +49,7 @@ const ICONS = {
   rotateCcw: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />',
   alertTriangle: '<path d="m10.29 3.86-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />',
   xCircle: '<circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" />',
+  listChecks: '<path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" />',
 };
 
 export function renderIcon(name, size = 18) {

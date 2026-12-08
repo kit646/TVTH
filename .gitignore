@@ -5,6 +5,7 @@
 *.pdf
 *.docx
 data/_raw/
+Chấm điểm phần nghị luận/
 
 # Local agent skills & prompt drafts
 .agents/

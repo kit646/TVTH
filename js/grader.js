@@ -760,3 +760,461 @@ export function gradeLienKetCau(item, { linkTypeInput, highlightsInput }, allLin
     },
   };
 }
+
+const ESSAY_ROLE_SIGNALS = {
+  boiCanh: ['trong boi canh', 'trong thoi dai', 'trong ky nguyen', 'giua nhip song', 'hien nay', 'ngay nay', 'boi canh'],
+  gioiThieu: ['van de', 'de tai', 'chu de', 'thuc trang', 'quan niem', 'tinh trang', 'viec su dung', 'loi song', 'long yeu thuong'],
+  khaiQuat: ['tich cuc', 'tieu cuc', 'hai mat', 'ben canh', 'vua', 'nhung cung', 'dang lo ngai', 'bao dong', 'thach thuc', 'song'],
+  giaiThich: ['duoc hieu la', 'la hanh vi', 'la tinh cam', 'la su', 'la qua trinh', 'la kha nang', 'la tong hoa', 'la thu', 'la nhung', 'khai niem', 'von la'],
+  thucTrang: ['thuc te', 'thuc trang', 'cho thay', 'hien nay', 'nguyen nhan', 'bat nguon', 'xuat phat', 'bo phan', 'nhieu ban', 'khong it', 'dan chung', 'vi du'],
+  giaiPhap: ['giai phap', 'khac phuc', 'de khac phuc', 'vi vay', 'vi the', 'do do', 'can phai', 'can tang cuong', 'can day manh', 'can co', 'nha truong', 'gia dinh', 'xa hoi', 'de xuat'],
+  yNghia: ['tom lai', 'nhu vay', 'y nghia', 'thoi su', 'cap thiet', 'quan trong', 'gop phan', 'gia tri', 'thiet thuc'],
+  baiHoc: ['ban than', 'bai hoc', 'moi sinh vien', 'moi nguoi tre', 'moi ban tre', 'chung ta can', 'moi chung ta', 'tu giac', 'y thuc'],
+};
+
+const COHESIVE_DEVICES = [
+  'Tuy nhiên',
+  'Bên cạnh đó',
+  'Trước hết',
+  'Ngoài ra',
+  'Vì vậy',
+  'Vì thế',
+  'Do đó',
+  'Từ đó',
+  'Bởi lẽ',
+  'Không chỉ',
+  'Mà còn',
+  'Thực tế cho thấy',
+  'Tóm lại',
+  'Như vậy',
+  'Chính vì thế',
+  'Mặt khác',
+  'Song',
+  'Hơn thế nữa',
+  'Chẳng hạn',
+  'Ví dụ',
+  'Nhưng',
+  'Đồng thời',
+  'Ngược lại',
+  'Qua đó',
+  'Trên thực tế',
+  'Nguyên nhân',
+  'Để khắc phục',
+];
+
+const CLOSING_MARKERS = [
+  'tom lai',
+  'nhu vay',
+  'ket lai',
+  'co the thay',
+  'y nghia',
+  'thoi su',
+  'bai hoc',
+  'ban than',
+  'moi sinh vien',
+  'moi nguoi tre',
+  'moi ban tre',
+  'chung ta can',
+  'moi chung ta',
+];
+
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasTerm(normText, rawTerm) {
+  const t = cleanText(rawTerm);
+  if (!t || !normText) return false;
+  if (t.includes(' ')) {
+    return new RegExp(`(?:^| )${escapeRegex(t)}(?: |$)`).test(normText);
+  }
+  return new RegExp(`(?:^| )${escapeRegex(t)}(?: |$)`).test(normText);
+}
+
+function round1(num) {
+  return Math.round(num * 10) / 10;
+}
+
+export function computeEssayStats(rawText) {
+  const trimmed = String(rawText ?? '').trim();
+  if (!trimmed) {
+    return {
+      wordCount: 0,
+      estimatedLines: 0,
+      paragraphCount: 0,
+      sentenceCount: 0,
+      hasBulletList: false,
+      sentences: [],
+    };
+  }
+  const paragraphs = trimmed.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  const sentences = trimmed
+    .split(/[.!?…]+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+  const hasBulletList = /^\s*(?:[-*•–]|\d+[.)])\s+/m.test(trimmed);
+
+  return {
+    wordCount: words.length,
+    estimatedLines: Math.max(1, Math.round(words.length / 14)),
+    paragraphCount: paragraphs.length,
+    sentenceCount: sentences.length,
+    hasBulletList,
+    sentences,
+  };
+}
+
+export function gradeNghiLuan(item, rawText) {
+  const trimmed = String(rawText ?? '').trim();
+  const stats = computeEssayStats(trimmed);
+
+  if (!trimmed) {
+    const missingItems = (item.rubricItems || []).map((r) => ({
+      group: 'Nội dung',
+      label: r.label,
+      advice: r.missingAdvice,
+    }));
+    return {
+      verdict: 'wrong',
+      rankLabel: 'Chưa viết bài',
+      totalScore: 0,
+      scores: { structure: 0, content: 0, presentation: 0 },
+      stats: { ...stats, connectorsUsed: [] },
+      checklist: (item.rubricItems || []).map((r) => ({
+        key: r.key,
+        part: r.part,
+        label: r.label,
+        weight: r.weight,
+        earned: 0,
+        status: 'missing',
+        missingAdvice: r.missingAdvice,
+      })),
+      missingItems: [
+        {
+          group: 'Cấu trúc',
+          label: 'Chưa có bài viết',
+          advice: 'Hãy viết một đoạn văn hoàn chỉnh dài khoảng 10–15 dòng theo dàn ý 3 phần.',
+        },
+        ...missingItems,
+      ],
+      presentationNotes: ['Chưa có nội dung để đánh giá trình bày.'],
+      topicRelevant: false,
+    };
+  }
+
+  const normFull = cleanText(trimmed);
+  const { sentences } = stats;
+  const openSlice =
+    sentences.length >= 2
+      ? sentences.slice(0, 2).join(' ')
+      : trimmed.slice(0, Math.max(40, Math.floor(trimmed.length * 0.28)));
+  const closeSlice =
+    sentences.length >= 3
+      ? sentences.slice(-2).join(' ')
+      : trimmed.slice(Math.max(0, Math.floor(trimmed.length * 0.72)));
+
+  const openingNorm = cleanText(openSlice);
+  const closingNorm = cleanText(closeSlice);
+
+  const coreKeywords = item.coreKeywords || [];
+  const topicRelevant = coreKeywords.some((kw) => hasTerm(normFull, kw));
+  const topicInOpening = coreKeywords.some((kw) => hasTerm(openingNorm, kw));
+
+  const missingItems = [];
+
+  if (!topicRelevant) {
+    missingItems.push({
+      group: 'Nội dung',
+      label: 'Lạc đề / chưa bám sát chủ đề',
+      advice: `Bài viết chưa nhắc tới các từ khoá trọng tâm của đề “${item.topic}”. Hãy kiểm tra lại xem bạn có đang viết đúng đề này không.`,
+    });
+  }
+
+  // 1. Evaluate Nội dung (4.0 điểm) across 8 topic-specific rubricItems
+  let rawContentSum = 0;
+  const checklist = (item.rubricItems || []).map((r) => {
+    const signals = ESSAY_ROLE_SIGNALS[r.key] || [];
+    const scopeNorm = r.part === 'moDoan' ? openingNorm : r.part === 'ketLuan' ? closingNorm : normFull;
+    const kwHits = (r.keywords || []).filter((kw) => kw !== 'la' && hasTerm(scopeNorm, kw)).length;
+    const bareLaHit = (r.keywords || []).includes('la') && hasTerm(scopeNorm, 'la');
+    const sigHits = signals.filter((s) => hasTerm(scopeNorm, s)).length;
+
+    let status = 'missing';
+    let earned = 0;
+
+    if (topicRelevant) {
+      if (r.key === 'giaiThich' || r.key === 'baiHoc') {
+        if ((kwHits >= 2 && sigHits >= 1) || sigHits >= 2 || (r.key === 'giaiThich' && kwHits >= 2 && bareLaHit)) {
+          status = 'present';
+          earned = r.weight;
+        } else if ((r.key === 'giaiThich' && (kwHits >= 1 || sigHits >= 1)) || (r.key === 'baiHoc' && sigHits >= 1)) {
+          status = 'partial';
+          earned = round1(r.weight * 0.5);
+        }
+      } else if (kwHits >= 2 || (kwHits >= 1 && sigHits >= 1)) {
+        status = 'present';
+        earned = r.weight;
+      } else if (kwHits >= 1 || sigHits >= 2) {
+        status = 'partial';
+        earned = round1(r.weight * 0.5);
+      }
+    }
+
+    rawContentSum += earned;
+    return {
+      key: r.key,
+      part: r.part,
+      label: r.label,
+      weight: r.weight,
+      earned,
+      status,
+      missingAdvice: r.missingAdvice,
+    };
+  });
+
+  let contentScore = round1(Math.min(4, rawContentSum));
+  if (!topicRelevant) {
+    contentScore = Math.min(0.5, contentScore);
+  }
+
+  // 2. Evaluate Cấu trúc (3.0 điểm): Nêu vấn đề (1đ) + Triển khai (1đ) + Kết luận (1đ)
+  const moItems = checklist.filter((c) => c.part === 'moDoan');
+  const moInOpening = (item.rubricItems || [])
+    .filter((r) => r.part === 'moDoan')
+    .filter((r) => (r.keywords || []).some((kw) => hasTerm(openingNorm, kw))).length;
+
+  let openScore = 0;
+  if (topicRelevant && topicInOpening && moInOpening >= 2) {
+    openScore = 1;
+  } else if (topicRelevant && (topicInOpening || moInOpening >= 1 || moItems.some((c) => c.status !== 'missing'))) {
+    openScore = 0.5;
+    missingItems.push({
+      group: 'Cấu trúc',
+      label: 'Nêu vấn đề (câu mở đoạn) chưa thật rõ',
+      advice: 'Câu mở đoạn cần nêu trực tiếp bối cảnh, tên chủ đề và khái quát tính hai mặt ngay 1–2 câu đầu.',
+    });
+  } else {
+    missingItems.push({
+      group: 'Cấu trúc',
+      label: 'Thiếu phần Nêu vấn đề (mở đoạn)',
+      advice: 'Cần bổ sung câu mở đoạn dẫn dắt bối cảnh và giới thiệu trực diện chủ đề của đề bài.',
+    });
+  }
+
+  const trienItems = checklist.filter((c) => c.part === 'trienKhai');
+  const trienWeighted = trienItems.reduce(
+    (acc, c) => acc + (c.status === 'present' ? 1 : c.status === 'partial' ? 0.5 : 0),
+    0
+  );
+  const trienRatio = trienItems.length ? trienWeighted / trienItems.length : 0;
+  let bodyScore = 0;
+  if (trienRatio >= 0.9) bodyScore = 1;
+  else if (trienRatio >= 0.6) bodyScore = 0.75;
+  else if (trienRatio >= 0.3) bodyScore = 0.5;
+  else if (trienRatio > 0) bodyScore = 0.25;
+
+  if (bodyScore < 1) {
+    const missingBodyLabels = trienItems.filter((c) => c.status !== 'present').map((c) => c.label);
+    if (missingBodyLabels.length) {
+      missingItems.push({
+        group: 'Cấu trúc',
+        label: 'Triển khai vấn đề chưa đủ 3 bước',
+        advice: `Phần thân đoạn nên đủ Giải thích → Thực trạng & nguyên nhân → Giải pháp (đang thiếu/yếu: ${missingBodyLabels.join('; ')}).`,
+      });
+    }
+  }
+
+  const ketItems = checklist.filter((c) => c.part === 'ketLuan');
+  const hasClosingMarker = CLOSING_MARKERS.some((m) => hasTerm(closingNorm, m));
+  const ketHitsInClosing = (item.rubricItems || [])
+    .filter((r) => r.part === 'ketLuan')
+    .filter((r) => (r.keywords || []).some((kw) => hasTerm(closingNorm, kw))).length;
+
+  let closeScore = 0;
+  if (topicRelevant && hasClosingMarker && ketHitsInClosing >= 1 && ketItems.some((c) => c.status === 'present')) {
+    closeScore = 1;
+  } else if (hasClosingMarker || ketHitsInClosing >= 1 || ketItems.some((c) => c.status !== 'missing')) {
+    closeScore = 0.5;
+    missingItems.push({
+      group: 'Cấu trúc',
+      label: 'Kết luận chưa trọn vẹn',
+      advice: '1–2 câu cuối nên dùng từ chốt (“Tóm lại,…”) để nêu cả ý nghĩa thời sự lẫn bài học cho bản thân.',
+    });
+  } else {
+    missingItems.push({
+      group: 'Cấu trúc',
+      label: 'Thiếu phần Kết luận',
+      advice: 'Cần bổ sung câu kết luận khép lại đoạn văn: khẳng định ý nghĩa chủ đề và rút ra bài học cho bản thân.',
+    });
+  }
+
+  const structureScore = round1(openScore + bodyScore + closeScore);
+
+  // Add every missing/partial content rubric item explicitly
+  for (const c of checklist) {
+    if (c.status === 'missing') {
+      missingItems.push({
+        group: 'Nội dung',
+        label: `Thiếu ý: ${c.label}`,
+        advice: c.missingAdvice,
+      });
+    } else if (c.status === 'partial') {
+      missingItems.push({
+        group: 'Nội dung',
+        label: `Ý chưa sâu: ${c.label}`,
+        advice: `Mới đề cập lướt qua — ${c.missingAdvice}`,
+      });
+    }
+  }
+
+  // 3. Evaluate Trình bày (3.0 điểm): Hình thức 1 đoạn & 10-15 dòng (1đ) + Liên kết (1đ) + Chính tả/Câu (1đ)
+  const presentationNotes = [];
+
+  let formatScore = 1;
+  if (stats.paragraphCount > 1 || stats.hasBulletList) {
+    formatScore -= 0.5;
+    const msg = stats.hasBulletList
+      ? 'Đang dùng gạch đầu dòng/đánh số; đoạn văn nghị luận phải viết liền mạch thành một đoạn văn.'
+      : `Đang tách thành ${stats.paragraphCount} đoạn; quy định yêu cầu viết trong 1 đoạn văn duy nhất.`;
+    presentationNotes.push(msg);
+    missingItems.push({
+      group: 'Trình bày',
+      label: 'Sai hình thức 1 đoạn văn liền mạch',
+      advice: msg,
+    });
+  } else {
+    presentationNotes.push('Đảm bảo hình thức viết liền mạch trong 1 đoạn văn duy nhất.');
+  }
+
+  if (stats.wordCount < 80 || stats.wordCount > 330) {
+    formatScore -= 0.5;
+    const msg = `Dung lượng khoảng ~${stats.estimatedLines} dòng (${stats.wordCount} từ), lệch nhiều so với chuẩn 10–15 dòng (~130–240 từ).`;
+    presentationNotes.push(msg);
+    missingItems.push({
+      group: 'Trình bày',
+      label: 'Dung lượng chưa đạt chuẩn 10–15 dòng',
+      advice: msg,
+    });
+  } else if (stats.wordCount < 120 || stats.wordCount > 270) {
+    formatScore -= 0.25;
+    const msg = `Dung lượng khoảng ~${stats.estimatedLines} dòng (${stats.wordCount} từ), nên điều chỉnh gọn trong khoảng 10–15 dòng (~130–240 từ).`;
+    presentationNotes.push(msg);
+    missingItems.push({
+      group: 'Trình bày',
+      label: 'Dung lượng hơi ngắn hoặc hơi dài',
+      advice: msg,
+    });
+  } else {
+    presentationNotes.push(`Dung lượng hợp lý (~${stats.estimatedLines} dòng, ${stats.wordCount} từ).`);
+  }
+  formatScore = Math.max(0, round1(formatScore));
+
+  const connectorsUsed = COHESIVE_DEVICES.filter((d) => hasTerm(normFull, d));
+  let linkScore = 0;
+  if (connectorsUsed.length >= 3 && stats.sentenceCount >= 5) {
+    linkScore = 1;
+    presentationNotes.push(`Liên kết câu mạch lạc (${connectorsUsed.slice(0, 4).join(', ')}…).`);
+  } else if (connectorsUsed.length >= 1 && stats.sentenceCount >= 3) {
+    linkScore = 0.6;
+    const msg = 'Có sử dụng từ nối nhưng còn ít; nên dùng thêm phép nối/thế (Tuy nhiên, Bên cạnh đó, Vì vậy, Tóm lại) để lập luận chặt hơn.';
+    presentationNotes.push(msg);
+    missingItems.push({
+      group: 'Trình bày',
+      label: 'Liên kết câu còn đơn điệu',
+      advice: msg,
+    });
+  } else {
+    linkScore = stats.wordCount >= 20 ? 0.25 : 0;
+    const msg = 'Thiếu từ ngữ liên kết câu và chia câu chưa rõ ràng (nên viết ít nhất 5 câu có từ nối chuyển ý).';
+    presentationNotes.push(msg);
+    missingItems.push({
+      group: 'Trình bày',
+      label: 'Thiếu liên kết câu giữa các ý',
+      advice: msg,
+    });
+  }
+
+  let grammarScore = 1;
+  const letterChars = trimmed.match(/\p{L}/gu) || [];
+  const accentedChars = trimmed.match(/[^\x00-\x7F]/g) || [];
+  if (stats.wordCount >= 15 && letterChars.length > 0 && accentedChars.length / letterChars.length < 0.08) {
+    grammarScore -= 0.5;
+    const msg = 'Bài viết thiếu dấu tiếng Việt; cần gõ đầy đủ dấu chuẩn chính tả.';
+    presentationNotes.push(msg);
+    missingItems.push({ group: 'Trình bày', label: 'Thiếu dấu tiếng Việt', advice: msg });
+  }
+
+  const teencodeMatches = trimmed.match(/(?<!\p{L})(ko|dc|đc|cx|mik|mk|ngta|hok|ntn|bh|ck|vk)(?!\p{L})/giu);
+  if (teencodeMatches && teencodeMatches.length) {
+    grammarScore -= 0.25;
+    const uniqueTeen = [...new Set(teencodeMatches.map((x) => x.toLowerCase()))].join(', ');
+    const msg = `Phát hiện từ viết tắt / teencode (${uniqueTeen}); cần sửa sang tiếng Việt chuẩn mực.`;
+    presentationNotes.push(msg);
+    missingItems.push({ group: 'Trình bày', label: 'Dùng từ viết tắt / teencode', advice: msg });
+  }
+
+  if (!/[.!?…]["”']?$/.test(trimmed)) {
+    grammarScore -= 0.25;
+    const msg = 'Cuối đoạn văn còn thiếu dấu chấm kết thúc câu.';
+    presentationNotes.push(msg);
+    missingItems.push({ group: 'Trình bày', label: 'Thiếu dấu kết thúc câu', advice: msg });
+  }
+
+  const badPunct = /\s+[.,;:?!]/.test(trimmed) || /[.!?]\s+[a-zàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/.test(trimmed);
+  if (badPunct) {
+    grammarScore -= 0.25;
+    const msg = 'Có lỗi khoảng trắng trước dấu câu hoặc chưa viết hoa đầu câu sau dấu chấm.';
+    presentationNotes.push(msg);
+    missingItems.push({ group: 'Trình bày', label: 'Lỗi dấu câu / viết hoa đầu câu', advice: msg });
+  }
+
+  const dupWordMatch = trimmed.match(/(?<!\p{L})(\p{L}{2,})\s+\1(?!\p{L})/iu);
+  const hasRunOn = sentences.some((s) => s.split(/\s+/).filter(Boolean).length > 65);
+  if (dupWordMatch || hasRunOn) {
+    grammarScore -= 0.25;
+    const msg = dupWordMatch
+      ? `Phát hiện lỗi lặp từ liên tiếp (“${dupWordMatch[0]}”).`
+      : 'Có câu quá dài (trên 65 từ không ngắt câu), dễ gây rối mạch lập luận.';
+    presentationNotes.push(msg);
+    missingItems.push({ group: 'Trình bày', label: 'Lỗi lặp từ hoặc câu quá dài', advice: msg });
+  }
+
+  grammarScore = Math.max(0, round1(grammarScore));
+  if (grammarScore === 1) {
+    presentationNotes.push('Không phát hiện lỗi chính tả, teencode hay dấu câu cơ bản.');
+  }
+
+  const presentationScore = round1(Math.min(3, formatScore + linkScore + grammarScore));
+  const totalScore = round1(Math.min(10, structureScore + contentScore + presentationScore));
+
+  let verdict = 'wrong';
+  let rankLabel = 'Cần bổ sung ý';
+  if (totalScore >= 7.5) {
+    verdict = 'exact';
+    rankLabel = totalScore >= 9 ? 'Xuất sắc' : 'Tốt';
+  } else if (totalScore >= 5.0) {
+    verdict = 'close';
+    rankLabel = totalScore >= 6.5 ? 'Khá' : 'Trung bình';
+  }
+
+  return {
+    verdict,
+    rankLabel,
+    totalScore,
+    scores: {
+      structure: structureScore,
+      content: contentScore,
+      presentation: presentationScore,
+    },
+    stats: {
+      ...stats,
+      connectorsUsed,
+    },
+    checklist,
+    missingItems,
+    presentationNotes,
+    topicRelevant,
+  };
+}
+

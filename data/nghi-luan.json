@@ -1,0 +1,1192 @@
+{
+  "section": "nghi-luan",
+  "title": "Viết đoạn văn nghị luận xã hội",
+  "rubric": {
+    "totalScore": 10,
+    "requirements": [
+      "Đoạn văn nghị luận xã hội: văn bản hoàn chỉnh, trình bày quan điểm, thái độ, cách đánh giá về một vấn đề thuộc đời sống xã hội.",
+      "Dung lượng giới hạn: khoảng 10–15 dòng, chọn ý tiêu biểu, diễn đạt cô đọng, tránh lan man.",
+      "Hình thức: đoạn văn viết liền mạch, nội dung triển khai trong một đoạn duy nhất (không xuống dòng tách đoạn, không gạch đầu dòng).",
+      "Nội dung: có luận điểm rõ ràng, lý lẽ hợp lý, dẫn chứng phù hợp và cách lập luận chặt chẽ."
+    ],
+    "criteria": [
+      {
+        "key": "structure",
+        "label": "1. Cấu trúc",
+        "maxScore": 3,
+        "items": [
+          "Nêu vấn đề (câu mở đoạn)",
+          "Triển khai vấn đề",
+          "Kết luận"
+        ]
+      },
+      {
+        "key": "content",
+        "label": "2. Nội dung",
+        "maxScore": 4,
+        "items": [
+          "Đủ ý như dàn bài hướng dẫn cho từng đề tài"
+        ]
+      },
+      {
+        "key": "presentation",
+        "label": "3. Trình bày",
+        "maxScore": 3,
+        "items": [
+          "1 đoạn / 10–15 dòng",
+          "Sạch, rõ ràng",
+          "Không có các lỗi: chính tả, dùng từ, dấu câu, câu, liên kết câu"
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": 1,
+      "topic": "Việc sử dụng mạng của giới trẻ ngày nay.",
+      "category": "Công nghệ & Mạng xã hội",
+      "source": "image",
+      "coreKeywords": [
+        "mang",
+        "mang xa hoi",
+        "internet",
+        "truc tuyen",
+        "khong gian mang",
+        "gioi tre",
+        "cong nghe"
+      ],
+      "outline": [
+        {
+          "step": 1,
+          "title": "Nêu vấn đề (câu mở đoạn)",
+          "points": [
+            "Bối cảnh: kỷ nguyên số, Internet và mạng xã hội phát triển bùng nổ.",
+            "Giới thiệu chủ đề: việc sử dụng mạng của giới trẻ ngày nay.",
+            "Khái quát: mang lại cơ hội lớn nhưng cũng tiềm ẩn nhiều hệ luỵ hai mặt."
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Triển khai vấn đề",
+          "points": [
+            "Giải thích: sử dụng mạng là việc truy cập, kết nối, học tập, giải trí và giao tiếp trên không gian mạng của người trẻ.",
+            "Thực trạng (tích cực/tiêu cực & nguyên nhân): tích cực là học tập, cập nhật tri thức, kết nối; tiêu cực là nghiện mạng, sống ảo, tin giả, bạo lực mạng do thiếu kỹ năng chọn lọc và kiểm soát thời gian.",
+            "Giải pháp: tự rèn kỷ luật thời gian, nâng cao năng lực số, gia đình và nhà trường định hướng, nền tảng siết kiểm duyệt."
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Kết luận",
+          "points": [
+            "Ý nghĩa & tính thời sự: vấn đề cấp thiết quyết định chất lượng thế hệ công dân số.",
+            "Bài học bản thân: sử dụng mạng thông minh, có văn hoá và giữ cân bằng đời sống thực."
+          ]
+        }
+      ],
+      "rubricItems": [
+        {
+          "key": "boiCanh",
+          "part": "moDoan",
+          "label": "Bối cảnh thời đại số",
+          "weight": 0.4,
+          "keywords": [
+            "ky nguyen so",
+            "thoi dai",
+            "cong nghe",
+            "hien nay",
+            "ngay nay",
+            "bung no",
+            "phat trien",
+            "xa hoi hien dai",
+            "cuoc song"
+          ],
+          "missingAdvice": "Mở đoạn cần đặt bối cảnh kỷ nguyên số / thời đại công nghệ thông tin phát triển mạnh mẽ hiện nay."
+        },
+        {
+          "key": "gioiThieu",
+          "part": "moDoan",
+          "label": "Giới thiệu chủ đề sử dụng mạng của giới trẻ",
+          "weight": 0.4,
+          "keywords": [
+            "su dung mang",
+            "mang xa hoi",
+            "internet",
+            "khong gian mang",
+            "gioi tre",
+            "nguoi tre"
+          ],
+          "missingAdvice": "Cần nêu trực diện vấn đề: việc sử dụng Internet và mạng xã hội của giới trẻ ngày nay."
+        },
+        {
+          "key": "khaiQuat",
+          "part": "moDoan",
+          "label": "Khái quát hai mặt tích cực – tiêu cực",
+          "weight": 0.4,
+          "keywords": [
+            "tich cuc",
+            "tieu cuc",
+            "hai mat",
+            "loi ich",
+            "he luy",
+            "thach thuc",
+            "co hoi",
+            "con dao hai luoi",
+            "vua",
+            "song"
+          ],
+          "missingAdvice": "Nên khái quát nhanh ở phần mở đầu rằng đây là hiện tượng có cả mặt tích cực lẫn tiêu cực."
+        },
+        {
+          "key": "giaiThich",
+          "part": "trienKhai",
+          "label": "Giải thích khái niệm sử dụng mạng / không gian mạng",
+          "weight": 0.6,
+          "keywords": [
+            "la",
+            "hieu la",
+            "khai niem",
+            "duoc xem la",
+            "truy cap",
+            "ket noi",
+            "chia se",
+            "khong gian mang",
+            "moi truong truc tuyen"
+          ],
+          "missingAdvice": "Thiếu phần giải thích ngắn gọn việc sử dụng mạng là gì (khai thác thông tin, giao tiếp, học tập, giải trí trên môi trường số)."
+        },
+        {
+          "key": "thucTrang",
+          "part": "trienKhai",
+          "label": "Thực trạng, nguyên nhân và dẫn chứng",
+          "weight": 0.8,
+          "keywords": [
+            "thuc trang",
+            "hien nay",
+            "song ao",
+            "nghien mang",
+            "tin gia",
+            "bao luc mang",
+            "hoc tap",
+            "nguyen nhan",
+            "do",
+            "vi",
+            "chay theo",
+            "thieu ky nang",
+            "dan chung",
+            "thuc te",
+            "facebook",
+            "tiktok",
+            "youtube"
+          ],
+          "missingAdvice": "Thiếu phân tích thực trạng cụ thể (lợi ích học tập/kết nối và mặt trái như nghiện mạng, sống ảo, tin giả) cùng nguyên nhân."
+        },
+        {
+          "key": "giaiPhap",
+          "part": "trienKhai",
+          "label": "Giải pháp khắc phục và định hướng",
+          "weight": 0.6,
+          "keywords": [
+            "giai phap",
+            "khac phuc",
+            "can",
+            "phai",
+            "nen",
+            "gioi han",
+            "thoi gian",
+            "chon loc",
+            "tuyen truyen",
+            "giao duc",
+            "kiem duyet",
+            "an ninh mang",
+            "tuong lua"
+          ],
+          "missingAdvice": "Chưa nêu giải pháp cụ thể (tự kiểm soát thời gian, chọn lọc thông tin, giáo dục kỹ năng số, kiểm soát nội dung xấu)."
+        },
+        {
+          "key": "yNghia",
+          "part": "ketLuan",
+          "label": "Ý nghĩa và tính thời sự",
+          "weight": 0.4,
+          "keywords": [
+            "tom lai",
+            "nhu vay",
+            "y nghia",
+            "thoi su",
+            "cap thiet",
+            "quan trong",
+            "cong dan so",
+            "tuong lai",
+            "góp phan",
+            "gop phan",
+            "hien dai"
+          ],
+          "missingAdvice": "Phần kết cần khẳng định ý nghĩa và tính thời sự của việc sử dụng mạng lành mạnh đối với sự phát triển của thế hệ trẻ."
+        },
+        {
+          "key": "baiHoc",
+          "part": "ketLuan",
+          "label": "Bài học cho bản thân",
+          "weight": 0.4,
+          "keywords": [
+            "bai hoc",
+            "ban than",
+            "moi nguoi",
+            "moi ban tre",
+            "chung ta",
+            "toi",
+            "sinh vien",
+            "y thuc",
+            "thong minh",
+            "van hoa",
+            "trach nhiem"
+          ],
+          "missingAdvice": "Thiếu bài học liên hệ bản thân (rèn ý thức tự chủ, ứng xử văn minh, cân bằng giữa thế giới ảo và đời sống thực)."
+        }
+      ],
+      "sampleParagraph": "Trong kỷ nguyên số hiện nay, việc sử dụng mạng của giới trẻ ngày nay vừa mở ra nhiều cơ hội tích cực vừa tiềm ẩn không ít hệ luỵ tiêu cực. Sử dụng mạng được hiểu là việc truy cập Internet và mạng xã hội như Facebook, TikTok để học tập, kết nối và giải trí trực tuyến. Thực tế cho thấy, nhiều bạn trẻ biết khai thác tri thức, học ngoại ngữ và lan toả điều tốt đẹp. Tuy nhiên, không ít bạn lại nghiện mạng, sống ảo và dễ tin vào tin giả. Nguyên nhân chủ yếu do thuật toán giải trí cuốn hút cùng tâm lý tò mò, thiếu kỹ năng chọn lọc thông tin. Vì vậy, người trẻ cần tự giới hạn thời gian dùng mạng; đồng thời gia đình, nhà trường phải tăng cường giáo dục kỹ năng số và siết kiểm duyệt nội dung xấu. Tóm lại, sử dụng mạng văn minh mang ý nghĩa thời sự cấp thiết cho thế hệ công dân số. Bản thân mỗi bạn trẻ cần làm chủ công nghệ, ứng xử có trách nhiệm và cân bằng với đời sống thực."
+    },
+    {
+      "id": 2,
+      "topic": "Quan niệm về tình yêu của giới trẻ hiện nay.",
+      "category": "Tình cảm & Giới trẻ",
+      "source": "image",
+      "coreKeywords": [
+        "tinh yeu",
+        "yeu duong",
+        "gioi tre",
+        "tuoi tre",
+        "quan niem",
+        "hen ho",
+        "lua doi"
+      ],
+      "outline": [
+        {
+          "step": 1,
+          "title": "Nêu vấn đề (câu mở đoạn)",
+          "points": [
+            "Bối cảnh: xã hội hiện đại cởi mở, giao thoa văn hoá mạnh mẽ.",
+            "Giới thiệu chủ đề: quan niệm về tình yêu của giới trẻ hiện nay.",
+            "Khái quát: vừa có nét tiến bộ, tự do lành mạnh, vừa bộc lộ những lệch chuẩn đáng suy ngẫm."
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Triển khai vấn đề",
+          "points": [
+            "Giải thích: khái niệm tình yêu chân chính; giới trẻ là ai (tuổi tác, nghề nghiệp, trình độ, điều kiện sống…); quan niệm về tình yêu.",
+            "Thực trạng & nguyên nhân: tích cực là chủ động, bình đẳng, chia sẻ; tiêu cực là yêu vội, sống thử thiếu trách nhiệm, thực dụng do giao thoa văn hoá, bắt chước và ý thức kém.",
+            "Giải pháp: giáo dục giới tính – tâm lý, tuyên truyền giá trị sống lành mạnh, xây dựng tường lửa lọc nội dung lệch chuẩn trên mạng xã hội."
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Kết luận",
+          "points": [
+            "Tóm lược ý nghĩa, tính thời sự của tình yêu đẹp trong đời sống người trẻ.",
+            "Định hướng bản thân và đề xuất phối hợp giữa nhà nước, nhà trường, gia đình."
+          ]
+        }
+      ],
+      "rubricItems": [
+        {
+          "key": "boiCanh",
+          "part": "moDoan",
+          "label": "Bối cảnh xã hội & giao thoa văn hoá",
+          "weight": 0.4,
+          "keywords": [
+            "hien nay",
+            "xa hoi hien dai",
+            "thoi dai",
+            "coi mo",
+            "hoi nhap",
+            "giao thoa van hoa",
+            "cuoc song"
+          ],
+          "missingAdvice": "Cần mở đoạn bằng bối cảnh xã hội hiện đại cởi mở và hội nhập hiện nay."
+        },
+        {
+          "key": "gioiThieu",
+          "part": "moDoan",
+          "label": "Giới thiệu quan niệm tình yêu của giới trẻ",
+          "weight": 0.4,
+          "keywords": [
+            "quan niem",
+            "tinh yeu",
+            "gioi tre",
+            "tuoi tre",
+            "lua doi"
+          ],
+          "missingAdvice": "Chưa giới thiệu rõ chủ đề: quan niệm về tình yêu của giới trẻ hiện nay."
+        },
+        {
+          "key": "khaiQuat",
+          "part": "moDoan",
+          "label": "Khái quát mặt tích cực – tiêu cực",
+          "weight": 0.4,
+          "keywords": [
+            "tich cuc",
+            "tieu cuc",
+            "tien bo",
+            "lech chuan",
+            "hai mat",
+            "dang suy ngam",
+            "vua",
+            "song",
+            "ben canh"
+          ],
+          "missingAdvice": "Nên khái quát nhanh hai chiều hướng tích cực và tiêu cực trong quan niệm yêu của giới trẻ."
+        },
+        {
+          "key": "giaiThich",
+          "part": "trienKhai",
+          "label": "Giải thích tình yêu, giới trẻ & quan niệm yêu",
+          "weight": 0.6,
+          "keywords": [
+            "la",
+            "khai niem",
+            "tinh cam",
+            "rung dong",
+            "chan thanh",
+            "ton trong",
+            "thanh nien",
+            "sinh vien",
+            "do tuoi",
+            "cach nhin"
+          ],
+          "missingAdvice": "Thiếu phần giải thích ngắn gọn khái niệm tình yêu chân chính và đối tượng giới trẻ (lứa tuổi trẻ giàu nhiệt huyết nhưng đang hoàn thiện nhận thức)."
+        },
+        {
+          "key": "thucTrang",
+          "part": "trienKhai",
+          "label": "Thực trạng tích cực/tiêu cực & nguyên nhân",
+          "weight": 0.8,
+          "keywords": [
+            "thuc trang",
+            "yeu voi",
+            "song thu",
+            "thuc dung",
+            "vat chat",
+            "trao luu",
+            "bat chuoc",
+            "y thuc kem",
+            "giao thoa",
+            "nguyen nhan",
+            "binh dang",
+            "se chia",
+            "dong hanh"
+          ],
+          "missingAdvice": "Thiếu phân tích thực trạng (yêu văn minh, đồng hành cùng phát triển đối lập với yêu vội, thực dụng, sống thử thiếu trách nhiệm) và nguyên nhân (bắt chước, giao thoa văn hoá, ý thức chưa vững)."
+        },
+        {
+          "key": "giaiPhap",
+          "part": "trienKhai",
+          "label": "Giải pháp giáo dục, tuyên truyền & định hướng",
+          "weight": 0.6,
+          "keywords": [
+            "giai phap",
+            "giao duc",
+            "tuyen truyen",
+            "tuong lua",
+            "mang xa hoi",
+            "gia dinh",
+            "nha truong",
+            "nha nuoc",
+            "dinh huong",
+            "de xuat",
+            "can"
+          ],
+          "missingAdvice": "Chưa đề xuất giải pháp (giáo dục tâm lý – giới tính, tuyên truyền lối sống lành mạnh, kiểm soát nội dung lệch chuẩn trên mạng, sự đồng hành của gia đình – nhà trường)."
+        },
+        {
+          "key": "yNghia",
+          "part": "ketLuan",
+          "label": "Tóm lược ý nghĩa & tính thời sự",
+          "weight": 0.4,
+          "keywords": [
+            "tom lai",
+            "nhu vay",
+            "y nghia",
+            "thoi su",
+            "nen tang",
+            "hanh phuc",
+            "truong thanh",
+            "gia tri"
+          ],
+          "missingAdvice": "Phần kết cần khẳng định lại ý nghĩa của một tình yêu chân chính đối với sự trưởng thành của người trẻ."
+        },
+        {
+          "key": "baiHoc",
+          "part": "ketLuan",
+          "label": "Định hướng và bài học cho bản thân",
+          "weight": 0.4,
+          "keywords": [
+            "ban than",
+            "dinh huong",
+            "bai hoc",
+            "moi nguoi",
+            "nguoi tre",
+            "chung ta",
+            "trach nhiem",
+            "chan thanh",
+            "chung thuy",
+            "hoan thien"
+          ],
+          "missingAdvice": "Thiếu bài học định hướng cho bản thân (yêu chân thành, có trách nhiệm, biết cân bằng giữa tình cảm và học tập/sự nghiệp)."
+        }
+      ],
+      "sampleParagraph": "Trong xã hội hiện đại cởi mở và hội nhập hiện nay, quan niệm về tình yêu của giới trẻ hiện nay bộc lộ cả nét tiến bộ tích cực lẫn những lệch chuẩn tiêu cực đáng suy ngẫm. Tình yêu vốn là tình cảm rung động chân thành và sẻ chia giữa hai người, còn giới trẻ là thế hệ thanh niên, sinh viên đang hoàn thiện nhận thức. Thực tế cho thấy, nhiều bạn trẻ yêu văn minh, đề cao bình đẳng và cùng nhau tiến bộ; tuy nhiên, một bộ phận lại yêu vội, sống thử hoặc chạy theo thực dụng vật chất. Nguyên nhân chủ yếu do ảnh hưởng giao thoa văn hoá thiếu chọn lọc, tâm lý bắt chước trào lưu và ý thức kém. Để khắc phục, nhà trường và gia đình cần tăng cường giáo dục tâm lý, tuyên truyền lối sống lành mạnh, đồng thời xây dựng tường lửa chặn nội dung lệch chuẩn trên mạng xã hội. Tóm lại, quan niệm yêu đúng đắn có ý nghĩa thời sự giúp người trẻ trưởng thành và hạnh phúc bền lâu. Bản thân mỗi sinh viên cần yêu chân thành, có trách nhiệm và cân bằng với việc học tập."
+    },
+    {
+      "id": 3,
+      "topic": "Lối sống và tinh thần trách nhiệm của sinh viên.",
+      "category": "Đạo đức & Sinh viên",
+      "source": "image",
+      "coreKeywords": [
+        "loi song",
+        "trach nhiem",
+        "tinh than trach nhiem",
+        "sinh vien",
+        "hoc tap",
+        "cong dong"
+      ],
+      "outline": [
+        {
+          "step": 1,
+          "title": "Nêu vấn đề (câu mở đoạn)",
+          "points": [
+            "Bối cảnh: đất nước đổi mới, hội nhập đòi hỏi nguồn nhân lực trẻ chất lượng cao.",
+            "Giới thiệu chủ đề: lối sống và tinh thần trách nhiệm của sinh viên hiện nay.",
+            "Khái quát: phần đông sinh viên sống đẹp, tích cực nhưng vẫn còn một bộ phận sống buông thả, vô cảm."
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Triển khai vấn đề",
+          "points": [
+            "Giải thích: lối sống là nếp nghĩ, thói quen sinh hoạt, ứng xử; tinh thần trách nhiệm là ý thức hoàn thành bổn phận với bản thân, gia đình và xã hội.",
+            "Thực trạng & nguyên nhân: tích cực (tự lập, tình nguyện, nghiên cứu khoa học) đối lập tiêu cực (lười học, gian lận, sống ích kỷ, thiếu kỷ luật) do thiếu định hướng, cám dỗ vật chất.",
+            "Giải pháp: tự lập kế hoạch rèn luyện, nhà trường gắn đào tạo với hoạt động xã hội, gia đình đồng hành định hướng."
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Kết luận",
+          "points": [
+            "Ý nghĩa & tính thời sự: phẩm chất cốt lõi quyết định thành công của sinh viên và tương lai đất nước.",
+            "Bài học bản thân: sống kỷ luật, chủ động học tập và cống hiến cho cộng đồng."
+          ]
+        }
+      ],
+      "rubricItems": [
+        {
+          "key": "boiCanh",
+          "part": "moDoan",
+          "label": "Bối cảnh hội nhập & yêu cầu nguồn nhân lực",
+          "weight": 0.4,
+          "keywords": [
+            "hoi nhap",
+            "doi moi",
+            "phat trien",
+            "hien nay",
+            "ngay nay",
+            "xa hoi",
+            "dat nuoc",
+            "tri thuc"
+          ],
+          "missingAdvice": "Mở đoạn cần nêu bối cảnh xã hội hiện đại và yêu cầu đối với thế hệ trí thức trẻ."
+        },
+        {
+          "key": "gioiThieu",
+          "part": "moDoan",
+          "label": "Giới thiệu lối sống và trách nhiệm của sinh viên",
+          "weight": 0.4,
+          "keywords": [
+            "loi song",
+            "trach nhiem",
+            "tinh than trach nhiem",
+            "sinh vien"
+          ],
+          "missingAdvice": "Cần nêu đúng trọng tâm chủ đề: lối sống và tinh thần trách nhiệm của sinh viên."
+        },
+        {
+          "key": "khaiQuat",
+          "part": "moDoan",
+          "label": "Khái quát mặt tích cực – hạn chế",
+          "weight": 0.4,
+          "keywords": [
+            "tich cuc",
+            "tieu cuc",
+            "song dep",
+            "han che",
+            "dang lo ngai",
+            "ben canh",
+            "hai mat",
+            "song"
+          ],
+          "missingAdvice": "Nên khái quát sự đối lập giữa bộ phận sinh viên sống có trách nhiệm và nhóm còn thờ ơ, buông thả."
+        },
+        {
+          "key": "giaiThich",
+          "part": "trienKhai",
+          "label": "Giải thích lối sống và tinh thần trách nhiệm",
+          "weight": 0.6,
+          "keywords": [
+            "la",
+            "hieu la",
+            "khai niem",
+            "nep song",
+            "thoi quen",
+            "ung xu",
+            "y thuc",
+            "bon phan",
+            "nghia vu",
+            "dam nhan"
+          ],
+          "missingAdvice": "Thiếu phần giải thích rõ khái niệm lối sống (cách nghĩ, sinh hoạt, ứng xử) và tinh thần trách nhiệm (ý thức làm tròn bổn phận với bản thân, gia đình, xã hội)."
+        },
+        {
+          "key": "thucTrang",
+          "part": "trienKhai",
+          "label": "Thực trạng tích cực/tiêu cực & nguyên nhân",
+          "weight": 0.8,
+          "keywords": [
+            "thuc trang",
+            "tinh nguyen",
+            "mua he xanh",
+            "tu lap",
+            "nghien cuu",
+            "luoi bieng",
+            "gian lan",
+            "ich ky",
+            "vo cam",
+            "buong tha",
+            "tre hen",
+            "nguyen nhan",
+            "cam do"
+          ],
+          "missingAdvice": "Thiếu dẫn chứng thực trạng hai mặt (tích cực tham gia tình nguyện, học tập vs lười học, ỷ lại, thiếu kỷ luật) và nguyên nhân."
+        },
+        {
+          "key": "giaiPhap",
+          "part": "trienKhai",
+          "label": "Giải pháp rèn luyện lối sống trách nhiệm",
+          "weight": 0.6,
+          "keywords": [
+            "giai phap",
+            "can",
+            "phai",
+            "ren luyen",
+            "ky luat",
+            "ke hoach",
+            "nha truong",
+            "doan hoi",
+            "gia dinh",
+            "moi truong",
+            "khac phuc"
+          ],
+          "missingAdvice": "Chưa đề xuất giải pháp cụ thể giúp sinh viên xây dựng lối sống kỷ luật và trách nhiệm."
+        },
+        {
+          "key": "yNghia",
+          "part": "ketLuan",
+          "label": "Ý nghĩa và tính thời sự",
+          "weight": 0.4,
+          "keywords": [
+            "tom lai",
+            "nhu vay",
+            "y nghia",
+            "thoi su",
+            "hanh trang",
+            "thanh cong",
+            "tuong lai",
+            "xay dung dat nuoc",
+            "truong thanh"
+          ],
+          "missingAdvice": "Phần kết cần khẳng định ý nghĩa của lối sống có trách nhiệm như hành trang quyết định tương lai sinh viên."
+        },
+        {
+          "key": "baiHoc",
+          "part": "ketLuan",
+          "label": "Bài học cho bản thân sinh viên",
+          "weight": 0.4,
+          "keywords": [
+            "ban than",
+            "bai hoc",
+            "moi sinh vien",
+            "chung ta",
+            "toi",
+            "tu giac",
+            "chu dong",
+            "cong hien",
+            "hoc tap"
+          ],
+          "missingAdvice": "Thiếu bài học liên hệ bản thân (chủ động rèn tính tự giác, giữ lời hứa, học tập nghiêm túc và sẻ chia với cộng đồng)."
+        }
+      ],
+      "sampleParagraph": "Trong bối cảnh đất nước đổi mới và hội nhập hiện nay, lối sống và tinh thần trách nhiệm của sinh viên vừa có nhiều điểm sáng tích cực vừa bộc lộ những hạn chế đáng lo ngại. Lối sống là nếp nghĩ, thói quen ứng xử hằng ngày, còn tinh thần trách nhiệm là ý thức tự giác hoàn thành bổn phận với bản thân, gia đình và xã hội. Thực tế cho thấy, phần đông sinh viên sống tự lập, tích cực nghiên cứu khoa học và tham gia tình nguyện Mùa hè xanh. Tuy nhiên, vẫn còn một bộ phận sống buông thả, lười học, gian lận thi cử và thờ ơ với cộng đồng. Nguyên nhân do thiếu mục tiêu phấn đấu, dễ sa vào cám dỗ giải trí và thiếu kỹ năng quản lý thời gian. Vì vậy, nhà trường cần gắn đào tạo với thực tiễn, gia đình nhắc nhở và sinh viên phải tự rèn kỷ luật cá nhân. Tóm lại, lối sống trách nhiệm mang ý nghĩa thời sự sâu sắc, là hành trang quyết định tương lai trí thức trẻ. Bản thân mỗi sinh viên cần tự giác, trung thực trong học tập và sẵn sàng cống hiến."
+    },
+    {
+      "id": 4,
+      "topic": "Lòng yêu thương con người của tuổi trẻ hiện nay.",
+      "category": "Giá trị nhân văn",
+      "source": "image",
+      "coreKeywords": [
+        "yeu thuong",
+        "tinh thuong",
+        "nhan ai",
+        "tuoi tre",
+        "gioi tre",
+        "vo cam",
+        "se chia"
+      ],
+      "outline": [
+        {
+          "step": 1,
+          "title": "Nêu vấn đề (câu mở đoạn)",
+          "points": [
+            "Bối cảnh: nhịp sống hiện đại hối hả, nhiều biến động xã hội.",
+            "Giới thiệu chủ đề: lòng yêu thương con người của tuổi trẻ hiện nay.",
+            "Khái quát: nhiều nghĩa cử nhân ái lan toả mạnh mẽ nhưng cũng còn hiện tượng vô cảm đáng báo động."
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Triển khai vấn đề",
+          "points": [
+            "Giải thích: lòng yêu thương con người là sự đồng cảm, tôn trọng, sẻ chia và sẵn sàng giúp đỡ người khác.",
+            "Thực trạng & nguyên nhân: tích cực (hiến máu, thiện nguyện, cứu trợ thiên tai) đối lập tiêu cực (thờ ơ, quay clip thay vì giúp đỡ, bạo lực lời nói) do lối sống thực dụng, áp lực cá nhân, ảnh hưởng mạng xã hội.",
+            "Giải pháp: giáo dục lòng nhân ái từ gia đình – nhà trường, nhân rộng phong trào thiện nguyện thực chất, tự bồi dưỡng tâm hồn."
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Kết luận",
+          "points": [
+            "Ý nghĩa & tính thời sự: giữ gìn truyền thống nhân ái dân tộc và xây dựng xã hội văn minh.",
+            "Bài học bản thân: biết lắng nghe, bao dung và hành động tử tế mỗi ngày."
+          ]
+        }
+      ],
+      "rubricItems": [
+        {
+          "key": "boiCanh",
+          "part": "moDoan",
+          "label": "Bối cảnh nhịp sống hiện đại",
+          "weight": 0.4,
+          "keywords": [
+            "nhip song",
+            "hien dai",
+            "hoi ha",
+            "hien nay",
+            "ngay nay",
+            "xa hoi",
+            "cuoc song"
+          ],
+          "missingAdvice": "Mở đoạn nên đặt trong bối cảnh nhịp sống hiện đại hối hả và nhiều áp lực ngày nay."
+        },
+        {
+          "key": "gioiThieu",
+          "part": "moDoan",
+          "label": "Giới thiệu lòng yêu thương của tuổi trẻ",
+          "weight": 0.4,
+          "keywords": [
+            "long yeu thuong",
+            "yeu thuong con nguoi",
+            "nhan ai",
+            "tuoi tre",
+            "gioi tre"
+          ],
+          "missingAdvice": "Cần nêu trực tiếp chủ đề: lòng yêu thương con người của tuổi trẻ hiện nay."
+        },
+        {
+          "key": "khaiQuat",
+          "part": "moDoan",
+          "label": "Khái quát tích cực – vô cảm",
+          "weight": 0.4,
+          "keywords": [
+            "tich cuc",
+            "tieu cuc",
+            "vo cam",
+            "lan toa",
+            "nhan ai",
+            "dang lo",
+            "hai mat",
+            "song"
+          ],
+          "missingAdvice": "Cần khái quát sự song hành giữa các hành động nhân ái và thái độ vô cảm ở một bộ phận người trẻ."
+        },
+        {
+          "key": "giaiThich",
+          "part": "trienKhai",
+          "label": "Giải thích khái niệm lòng yêu thương con người",
+          "weight": 0.6,
+          "keywords": [
+            "la",
+            "dong cam",
+            "se chia",
+            "giup do",
+            "bao dung",
+            "ton trong",
+            "thau hieu",
+            "cam thong",
+            "khai niem"
+          ],
+          "missingAdvice": "Thiếu lời giải thích lòng yêu thương con người là gì (sự đồng cảm, thấu hiểu, sẻ chia và sẵn lòng giúp đỡ)."
+        },
+        {
+          "key": "thucTrang",
+          "part": "trienKhai",
+          "label": "Thực trạng biểu hiện, vô cảm & nguyên nhân",
+          "weight": 0.8,
+          "keywords": [
+            "thuc trang",
+            "hien mau",
+            "thien nguyen",
+            "cuu tro",
+            "bao lu",
+            "tho o",
+            "vo cam",
+            "quay clip",
+            "ich ky",
+            "thuc dung",
+            "nguyen nhan",
+            "mang xa hoi"
+          ],
+          "missingAdvice": "Thiếu đối chiếu thực trạng (các hoạt động thiện nguyện, hiến máu, cứu trợ bão lũ vs sự thờ ơ, vô cảm, công kích trên mạng) và nguyên nhân."
+        },
+        {
+          "key": "giaiPhap",
+          "part": "trienKhai",
+          "label": "Giải pháp nuôi dưỡng lòng nhân ái",
+          "weight": 0.6,
+          "keywords": [
+            "giai phap",
+            "can",
+            "phai",
+            "giao duc",
+            "gia dinh",
+            "nha truong",
+            "phong trao",
+            "thien nguyen",
+            "lan toa",
+            "tuong than tuong ai"
+          ],
+          "missingAdvice": "Chưa có giải pháp cụ thể để bồi đắp lòng nhân ái và đẩy lùi sự vô cảm."
+        },
+        {
+          "key": "yNghia",
+          "part": "ketLuan",
+          "label": "Ý nghĩa và tính thời sự",
+          "weight": 0.4,
+          "keywords": [
+            "tom lai",
+            "nhu vay",
+            "y nghia",
+            "thoi su",
+            "truyen thong",
+            "van minh",
+            "gan ket",
+            "xa hoi tot dep"
+          ],
+          "missingAdvice": "Phần kết cần nêu ý nghĩa thời sự của lòng yêu thương trong việc gắn kết cộng đồng và giữ gìn bản sắc dân tộc."
+        },
+        {
+          "key": "baiHoc",
+          "part": "ketLuan",
+          "label": "Bài học cho bản thân tuổi trẻ",
+          "weight": 0.4,
+          "keywords": [
+            "ban than",
+            "bai hoc",
+            "moi nguoi",
+            "nguoi tre",
+            "chung ta",
+            "toi",
+            "tu te",
+            "lang nghe",
+            "yeu thuong",
+            "hanh dong"
+          ],
+          "missingAdvice": "Thiếu liên hệ bài học bản thân (biết quan tâm từ những việc giản dị, lắng nghe và hành động tử tế mỗi ngày)."
+        }
+      ],
+      "sampleParagraph": "Giữa nhịp sống hiện đại hối hả ngày nay, lòng yêu thương con người của tuổi trẻ hiện nay vừa ghi nhận nhiều nghĩa cử nhân ái lan toả vừa đáng lo trước thái độ vô cảm. Lòng yêu thương con người được hiểu là sự đồng cảm, bao dung và sẵn lòng sẻ chia, giúp đỡ mọi người. Thực tế cho thấy, nhiều bạn trẻ tích cực hiến máu nhân đạo, làm bếp ăn thiện nguyện và cứu trợ đồng bào vùng bão lũ. Tuy vậy, vẫn còn một bộ phận sống ích kỷ, thờ ơ trước nỗi đau người khác hoặc vô cảm đứng quay clip thay vì giúp đỡ. Nguyên nhân do lối sống thực dụng, thiếu giáo dục cảm xúc và thói quen lệ thuộc mạng xã hội. Vì vậy, gia đình và nhà trường cần chú trọng nuôi dưỡng lòng nhân ái qua trải nghiệm thực tế và tôn vinh gương sống đẹp. Tóm lại, lòng yêu thương mang ý nghĩa thời sự nhân văn giúp xã hội thêm gắn kết, văn minh. Bản thân mỗi người trẻ cần biết lắng nghe và lan toả hành động tử tế mỗi ngày."
+    },
+    {
+      "id": 5,
+      "topic": "Tình trạng đạo văn trong sinh viên hiện nay.",
+      "category": "Học thuật & Trung thực",
+      "source": "image",
+      "coreKeywords": [
+        "dao van",
+        "sao chep",
+        "luot web",
+        "trung thuc",
+        "hoc thuat",
+        "sinh vien",
+        "trich dan",
+        "ai"
+      ],
+      "outline": [
+        {
+          "step": 1,
+          "title": "Nêu vấn đề (câu mở đoạn)",
+          "points": [
+            "Bối cảnh: tài liệu số và công cụ AI phát triển mạnh trong môi trường đại học.",
+            "Giới thiệu chủ đề: tình trạng đạo văn trong sinh viên hiện nay.",
+            "Khái quát: hiện tượng tiêu cực phổ biến làm suy giảm chất lượng học tập và đạo đức học thuật."
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Triển khai vấn đề",
+          "points": [
+            "Giải thích: đạo văn là hành vi sao chép ý tưởng, câu chữ hoặc sản phẩm trí tuệ của người khác mà không trích dẫn nguồn.",
+            "Thực trạng & nguyên nhân: sao chép tiểu luận, báo cáo, dùng AI chép nguyên văn do lười tư duy, thiếu kỹ năng trích dẫn, chạy theo điểm số và quản lý chưa chặt.",
+            "Giải pháp: rèn ý thức tự học, tập huấn phương pháp trích dẫn khoa học, dùng phần mềm kiểm tra đạo văn và xử lý nghiêm."
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Kết luận",
+          "points": [
+            "Ý nghĩa & tính thời sự: bảo vệ sự liêm chính học thuật và giá trị bằng cấp đại học.",
+            "Bài học bản thân: kiên quyết nói không với sao chép, rèn tư duy độc lập và trích dẫn trung thực."
+          ]
+        }
+      ],
+      "rubricItems": [
+        {
+          "key": "boiCanh",
+          "part": "moDoan",
+          "label": "Bối cảnh bùng nổ tài liệu số & AI",
+          "weight": 0.4,
+          "keywords": [
+            "hien nay",
+            "cong nghe",
+            "tai lieu so",
+            "internet",
+            "ai",
+            "tri tue nhan tao",
+            "dai hoc",
+            "moi truong"
+          ],
+          "missingAdvice": "Mở đoạn nên gắn với bối cảnh bùng nổ nguồn tài liệu trực tuyến và công cụ AI trong học tập đại học."
+        },
+        {
+          "key": "gioiThieu",
+          "part": "moDoan",
+          "label": "Giới thiệu tình trạng đạo văn trong sinh viên",
+          "weight": 0.4,
+          "keywords": [
+            "dao van",
+            "tinh trang dao van",
+            "sinh vien",
+            "sao chep"
+          ],
+          "missingAdvice": "Cần nêu trực diện chủ đề: tình trạng đạo văn trong sinh viên hiện nay."
+        },
+        {
+          "key": "khaiQuat",
+          "part": "moDoan",
+          "label": "Khái quát tính chất tiêu cực / đáng báo động",
+          "weight": 0.4,
+          "keywords": [
+            "tieu cuc",
+            "bao dong",
+            "dang lo ngai",
+            "suy giam",
+            "anh huong",
+            "liem chinh",
+            "nghiem trong"
+          ],
+          "missingAdvice": "Nên khái quát rõ đây là hiện tượng tiêu cực, đáng báo động ảnh hưởng trực tiếp tới liêm chính học thuật."
+        },
+        {
+          "key": "giaiThich",
+          "part": "trienKhai",
+          "label": "Giải thích khái niệm đạo văn",
+          "weight": 0.6,
+          "keywords": [
+            "la",
+            "hanh vi",
+            "sao chep",
+            "y tuong",
+            "tri tue",
+            "khong trich dan",
+            "khong ghi nguon",
+            "chiem doat",
+            "bien thanh cua minh"
+          ],
+          "missingAdvice": "Thiếu phần giải thích đạo văn là gì (lấy nguyên văn hoặc ý tưởng của người khác làm của mình mà không trích dẫn nguồn)."
+        },
+        {
+          "key": "thucTrang",
+          "part": "trienKhai",
+          "label": "Thực trạng biểu hiện & nguyên nhân",
+          "weight": 0.8,
+          "keywords": [
+            "thuc trang",
+            "tieu luan",
+            "bao cao",
+            "khoa luan",
+            "copy",
+            "luoi",
+            "doi pho",
+            "diem so",
+            "thieu ky nang",
+            "nguyen nhan",
+            "chay theo",
+            "do",
+            "vi"
+          ],
+          "missingAdvice": "Thiếu phân tích thực trạng (cắt ghép tiểu luận, báo cáo, lạm dụng AI) và nguyên nhân (lười tư duy, bệnh thành tích, thiếu kỹ năng trích dẫn, kiểm tra còn lỏng)."
+        },
+        {
+          "key": "giaiPhap",
+          "part": "trienKhai",
+          "label": "Giải pháp phòng chống đạo văn",
+          "weight": 0.6,
+          "keywords": [
+            "giai phap",
+            "can",
+            "phai",
+            "trich dan",
+            "phan mem",
+            "turnitin",
+            "kiem tra",
+            "xu ly",
+            "giao duc",
+            "che tai",
+            "tap huan",
+            "khac phuc"
+          ],
+          "missingAdvice": "Chưa đưa ra giải pháp (hướng dẫn chuẩn trích dẫn, áp dụng phần mềm quét trùng lặp, đổi mới đề mở, xử phạt nghiêm)."
+        },
+        {
+          "key": "yNghia",
+          "part": "ketLuan",
+          "label": "Ý nghĩa và tính thời sự",
+          "weight": 0.4,
+          "keywords": [
+            "tom lai",
+            "nhu vay",
+            "y nghia",
+            "thoi su",
+            "liem chinh hoc thuat",
+            "chat luong",
+            "sang tao",
+            "cong bang"
+          ],
+          "missingAdvice": "Phần kết cần khẳng định ý nghĩa thời sự của việc giữ vững liêm chính học thuật và năng lực sáng tạo."
+        },
+        {
+          "key": "baiHoc",
+          "part": "ketLuan",
+          "label": "Bài học cho bản thân sinh viên",
+          "weight": 0.4,
+          "keywords": [
+            "ban than",
+            "bai hoc",
+            "moi sinh vien",
+            "chung ta",
+            "toi",
+            "trung thuc",
+            "tu duy doc lap",
+            "noi khong",
+            "ton trong"
+          ],
+          "missingAdvice": "Thiếu bài học bản thân (kiên quyết nói không với sao chép, rèn tư duy độc lập và ghi nguồn trích dẫn trung thực)."
+        }
+      ],
+      "sampleParagraph": "Trong thời đại bùng nổ tài liệu số và công cụ AI hiện nay, tình trạng đạo văn trong sinh viên là một vấn đề tiêu cực đáng báo động, làm xói mòn liêm chính học thuật. Đạo văn được hiểu là hành vi sao chép câu chữ, ý tưởng của người khác mà không trích dẫn nguồn. Thực tế cho thấy, nhiều sinh viên cắt ghép tiểu luận trên mạng, chép nguyên văn AI hoặc bài khoá trước để nộp báo cáo. Nguyên nhân xuất phát từ thói quen lười tư duy, chạy theo điểm số, thiếu kỹ năng trích dẫn và quản lý chưa chặt. Để khắc phục, nhà trường cần tập huấn chuẩn trích dẫn, đổi mới đề mở, dùng phần mềm kiểm tra trùng lặp và có chế tài xử lý nghiêm. Tóm lại, đẩy lùi đạo văn mang ý nghĩa thời sự cấp thiết nhằm bảo vệ sự công bằng và chất lượng đại học. Bản thân mỗi sinh viên cần rèn tư duy độc lập và trung thực ghi nguồn."
+    },
+    {
+      "id": 6,
+      "topic": "Thực trạng sử dụng tiếng Việt của sinh viên.",
+      "category": "Ngôn ngữ & Văn hoá",
+      "source": "image",
+      "coreKeywords": [
+        "tieng viet",
+        "ngon ngu",
+        "sinh vien",
+        "chinh ta",
+        "dung tu",
+        "teencode",
+        "su trong sang"
+      ],
+      "outline": [
+        {
+          "step": 1,
+          "title": "Nêu vấn đề (câu mở đoạn)",
+          "points": [
+            "Bối cảnh: giao tiếp đa phương tiện, hội nhập ngoại ngữ mạnh mẽ.",
+            "Giới thiệu chủ đề: thực trạng sử dụng tiếng Việt của sinh viên hiện nay.",
+            "Khái quát: vừa giàu tính sáng tạo, linh hoạt, vừa xuất hiện nhiều lệch chuẩn gây mất sự trong sáng của tiếng Việt."
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Triển khai vấn đề",
+          "points": [
+            "Giải thích: sử dụng tiếng Việt chuẩn mực là nói, viết đúng chính tả, ngữ pháp, từ vựng và phù hợp ngữ cảnh.",
+            "Thực trạng & nguyên nhân: tích cực (diễn đạt trẻ trung, tiếp thu thuật ngữ mới) vs tiêu cực (sai chính tả, viết tắt teencode vào bài thi, chêm ngoại ngữ tuỳ tiện, câu cụt/lỗi diễn đạt) do thói quen mạng xã hội, lười đọc sách, coi nhẹ rèn ngôn ngữ.",
+            "Giải pháp: tự rèn đọc – viết chuẩn mực, học phần Tiếng Việt Thực Hành, nhà trường khuyến khích văn hoá đọc và chấm nghiêm lỗi diễn đạt."
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Kết luận",
+          "points": [
+            "Ý nghĩa & tính thời sự: giữ gìn sự trong sáng của tiếng Việt chính là bảo tồn bản sắc văn hoá dân tộc.",
+            "Bài học bản thân: trân trọng tiếng mẹ đẻ, rèn kỹ năng nói – viết chuẩn xác và lịch sự."
+          ]
+        }
+      ],
+      "rubricItems": [
+        {
+          "key": "boiCanh",
+          "part": "moDoan",
+          "label": "Bối cảnh hội nhập & giao tiếp số",
+          "weight": 0.4,
+          "keywords": [
+            "hoi nhap",
+            "giao tiep",
+            "mang xa hoi",
+            "hien nay",
+            "ngay nay",
+            "da phuong tien",
+            "thoi dai"
+          ],
+          "missingAdvice": "Mở đoạn cần nêu bối cảnh giao lưu văn hoá – ngôn ngữ và môi trường truyền thông số hiện nay."
+        },
+        {
+          "key": "gioiThieu",
+          "part": "moDoan",
+          "label": "Giới thiệu thực trạng sử dụng tiếng Việt của sinh viên",
+          "weight": 0.4,
+          "keywords": [
+            "tieng viet",
+            "su dung tieng viet",
+            "sinh vien",
+            "ngon ngu"
+          ],
+          "missingAdvice": "Cần nêu đúng trọng tâm chủ đề: thực trạng sử dụng tiếng Việt của sinh viên."
+        },
+        {
+          "key": "khaiQuat",
+          "part": "moDoan",
+          "label": "Khái quát nét sáng tạo – lệch chuẩn",
+          "weight": 0.4,
+          "keywords": [
+            "tich cuc",
+            "tieu cuc",
+            "sang tao",
+            "lech chuan",
+            "trong sang",
+            "hai mat",
+            "lo ngai",
+            "vua",
+            "song"
+          ],
+          "missingAdvice": "Nên khái quát cả mặt linh hoạt sáng tạo lẫn nguy cơ làm mai một sự trong sáng của tiếng Việt."
+        },
+        {
+          "key": "giaiThich",
+          "part": "trienKhai",
+          "label": "Giải thích chuẩn mực sử dụng tiếng Việt",
+          "weight": 0.6,
+          "keywords": [
+            "la",
+            "chuan muc",
+            "chinh ta",
+            "ngu phap",
+            "tu vung",
+            "ngu canh",
+            "trong sang",
+            "tieng me de",
+            "hieu la"
+          ],
+          "missingAdvice": "Thiếu phần giải thích thế nào là sử dụng tiếng Việt đúng chuẩn (đúng chính tả, ngữ pháp, ngữ nghĩa và phù hợp ngữ cảnh giao tiếp)."
+        },
+        {
+          "key": "thucTrang",
+          "part": "trienKhai",
+          "label": "Thực trạng tích cực/lỗi phổ biến & nguyên nhân",
+          "weight": 0.8,
+          "keywords": [
+            "thuc trang",
+            "teencode",
+            "viet tat",
+            "chem",
+            "tieng anh",
+            "ngoai ngu",
+            "sai chinh ta",
+            "sai cau",
+            "tuc tiu",
+            "luoi doc",
+            "nguyen nhan",
+            "thoi quen",
+            "tre trung"
+          ],
+          "missingAdvice": "Thiếu thực trạng cụ thể (viết tắt teencode, sai chính tả, lạm dụng chêm ngoại ngữ tuỳ tiện, câu sai ngữ pháp) và nguyên nhân (lười đọc sách, ảnh hưởng mạng xã hội)."
+        },
+        {
+          "key": "giaiPhap",
+          "part": "trienKhai",
+          "label": "Giải pháp giữ gìn sự trong sáng của tiếng Việt",
+          "weight": 0.6,
+          "keywords": [
+            "giai phap",
+            "can",
+            "phai",
+            "doc sach",
+            "ren luyen",
+            "nha truong",
+            "tieng viet thuc hanh",
+            "chinh don",
+            "khuyen khich",
+            "phan biet"
+          ],
+          "missingAdvice": "Chưa đề xuất giải pháp (tạo thói quen đọc sách, phân biệt ngôn ngữ đời thường và văn bản học thuật, rèn viết chuẩn)."
+        },
+        {
+          "key": "yNghia",
+          "part": "ketLuan",
+          "label": "Ý nghĩa và tính thời sự",
+          "weight": 0.4,
+          "keywords": [
+            "tom lai",
+            "nhu vay",
+            "y nghia",
+            "thoi su",
+            "ban sac",
+            "van hoa dan toc",
+            "gia tri",
+            "bao ton"
+          ],
+          "missingAdvice": "Phần kết cần khẳng định ý nghĩa thời sự: giữ gìn sự trong sáng của tiếng Việt là giữ gìn hồn cốt văn hoá dân tộc."
+        },
+        {
+          "key": "baiHoc",
+          "part": "ketLuan",
+          "label": "Bài học cho bản thân sinh viên",
+          "weight": 0.4,
+          "keywords": [
+            "ban than",
+            "bai hoc",
+            "moi sinh vien",
+            "chung ta",
+            "toi",
+            "tran trong",
+            "y thuc",
+            "noi viet",
+            "chuan xac"
+          ],
+          "missingAdvice": "Thiếu liên hệ bài học bản thân (biết trân trọng tiếng mẹ đẻ, rèn nói viết chuẩn xác, lịch sự trong học tập và đời sống)."
+        }
+      ],
+      "sampleParagraph": "Trong bối cảnh hội nhập và truyền thông số hiện nay, thực trạng sử dụng tiếng Việt của sinh viên vừa có nét sáng tạo linh hoạt vừa xuất hiện nhiều lệch chuẩn đáng lo ngại. Sử dụng tiếng Việt chuẩn mực được hiểu là nói, viết đúng chính tả, từ vựng, ngữ pháp và phù hợp ngữ cảnh. Thực tế cho thấy, bên cạnh sinh viên diễn đạt mạch lạc, không ít bạn lại viết sai chính tả, dùng teencode vào bài thi và chêm ngoại ngữ tuỳ tiện. Nguyên nhân chủ yếu do thói quen nhắn tin nhanh trên mạng xã hội, lười đọc sách và xem nhẹ tiếng mẹ đẻ. Vì vậy, sinh viên cần phân biệt văn phong học thuật, chăm đọc sách; nhà trường coi trọng học phần Tiếng Việt Thực Hành và chấm nghiêm lỗi diễn đạt. Tóm lại, giữ gìn sự trong sáng của tiếng Việt mang ý nghĩa thời sự sâu sắc nhằm bảo tồn bản sắc văn hoá dân tộc. Bản thân mỗi sinh viên cần trân trọng và rèn nói viết chuẩn xác."
+    }
+  ]
+}

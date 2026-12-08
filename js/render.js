@@ -1,4 +1,5 @@
 import { renderIcon } from './sections.js';
+import { computeEssayStats } from './grader.js';
 
 const LETTER_RE = /\p{L}/u;
 
@@ -205,6 +206,9 @@ const FIELD_STATUS_LABEL = {
 export function renderPracticeBadge(result) {
   if (!result) return '';
   const meta = VERDICT_META[result.verdict] || VERDICT_META.wrong;
+  if (typeof result.totalScore === 'number') {
+    return `<span class="badge-verdict badge-verdict--${escapeHtml(result.verdict)}">${renderIcon(meta.icon, 13)}<span>${result.totalScore}/10đ · ${escapeHtml(result.rankLabel)}</span></span>`;
+  }
   const suffix = result.verdict === 'close' ? ` · ${result.score}%` : '';
   return `<span class="badge-verdict badge-verdict--${escapeHtml(result.verdict)}">${renderIcon(meta.icon, 13)}<span>${meta.shortLabel}${suffix}</span></span>`;
 }
@@ -215,8 +219,139 @@ export function syncCardVerdictBadge(cardEl, result) {
   rightMeta.innerHTML = renderPracticeBadge(result);
 }
 
+export function renderNghiLuanRubricBanner(rubric) {
+  if (!rubric) return '';
+  const criteriaHtml = (rubric.criteria || [])
+    .map(
+      (c) => `
+        <div class="rubric-crit">
+          <div class="rubric-crit-head">
+            <span class="rubric-crit-title">${escapeHtml(c.label)}</span>
+            <span class="rubric-crit-pts">${c.maxScore} điểm</span>
+          </div>
+          <ul class="rubric-crit-list">
+            ${(c.items || []).map((it) => `<li>${escapeHtml(it)}</li>`).join('')}
+          </ul>
+        </div>
+      `
+    )
+    .join('');
+
+  return `
+    <aside class="rubric-banner" aria-label="Thang điểm chấm đoạn văn nghị luận">
+      <div class="rubric-banner-head">
+        <span class="rubric-banner-title">${renderIcon('listChecks', 17)}<span>Thang chấm điểm đoạn văn nghị luận (10 điểm)</span></span>
+        <span class="rubric-banner-tag">1 đoạn liền mạch · 10–15 dòng</span>
+      </div>
+      <div class="rubric-grid">${criteriaHtml}</div>
+    </aside>
+  `;
+}
+
+export function renderNghiLuanFeedback(result) {
+  if (!result) return '';
+  const meta = VERDICT_META[result.verdict] || VERDICT_META.wrong;
+  const { scores, stats, checklist = [], missingItems = [], presentationNotes = [] } = result;
+
+  const missingHtml = missingItems.length
+    ? `
+      <div class="missing-box">
+        <div class="missing-box-head">
+          ${renderIcon('alertTriangle', 16)}
+          <span>Các ý còn thiếu / cần bổ sung (${missingItems.length})</span>
+        </div>
+        <ul class="missing-list">
+          ${missingItems
+            .map(
+              (m) => `
+                <li>
+                  <span class="missing-group">${escapeHtml(m.group)}</span>
+                  <strong>${escapeHtml(m.label)}:</strong>
+                  <span>${escapeHtml(m.advice)}</span>
+                </li>
+              `
+            )
+            .join('')}
+        </ul>
+      </div>
+    `
+    : `
+      <div class="missing-box missing-box--ok">
+        <div class="missing-box-head">
+          ${renderIcon('check', 16)}
+          <span>Bài viết đã bám sát đủ cả 3 phần cấu trúc, 8 ý dàn bài và chuẩn trình bày!</span>
+        </div>
+      </div>
+    `;
+
+  const checklistHtml = checklist
+    .map((c) => {
+      const iconName = c.status === 'present' ? 'check' : c.status === 'partial' ? 'alertTriangle' : 'xCircle';
+      const statusLabel = c.status === 'present' ? 'Đủ ý' : c.status === 'partial' ? 'Còn sơ sài' : 'Thiếu ý';
+      return `
+        <div class="check-item check-item--${escapeHtml(c.status)}">
+          <div class="check-item-head">
+            <span class="check-item-title">${renderIcon(iconName, 14)}<span>${escapeHtml(c.label)}</span></span>
+            <span class="check-item-pts">${c.earned}/${c.weight}đ · ${statusLabel}</span>
+          </div>
+          ${c.status !== 'present' ? `<p class="check-item-advice">${escapeHtml(c.missingAdvice)}</p>` : ''}
+        </div>
+      `;
+    })
+    .join('');
+
+  const notesHtml = presentationNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join('');
+
+  return `
+    <div class="feedback-banner feedback-banner--${escapeHtml(result.verdict)}">
+      <span class="feedback-banner-title">${renderIcon(meta.icon, 16)}<span>Điểm dự kiến: ${result.totalScore}/10 điểm — ${escapeHtml(result.rankLabel)}</span></span>
+    </div>
+
+    <div class="score-breakdown">
+      <div class="score-cell">
+        <span class="score-cell-label">1. Cấu trúc</span>
+        <strong class="score-cell-val">${scores.structure} / 3đ</strong>
+      </div>
+      <div class="score-cell">
+        <span class="score-cell-label">2. Nội dung</span>
+        <strong class="score-cell-val">${scores.content} / 4đ</strong>
+      </div>
+      <div class="score-cell">
+        <span class="score-cell-label">3. Trình bày</span>
+        <strong class="score-cell-val">${scores.presentation} / 3đ</strong>
+      </div>
+    </div>
+
+    <div class="essay-audit-stats">
+      <span>${stats.wordCount} từ</span>
+      <span>~${stats.estimatedLines} dòng</span>
+      <span>${stats.paragraphCount} đoạn</span>
+      <span>${(stats.connectorsUsed || []).length} từ nối liên kết</span>
+    </div>
+
+    ${missingHtml}
+
+    <div class="feedback-row">
+      <div class="feedback-row-head">
+        <span class="feedback-field-name">Bảng kiểm 8 ý nội dung theo dàn bài</span>
+      </div>
+      <div class="checklist-grid">${checklistHtml}</div>
+    </div>
+
+    <div class="feedback-row">
+      <div class="feedback-row-head">
+        <span class="feedback-field-name">Đánh giá hình thức &amp; diễn đạt</span>
+      </div>
+      <ul class="presentation-notes">${notesHtml}</ul>
+    </div>
+  `;
+}
+
 export function renderPracticeFeedback(sectionId, result) {
   if (!result) return '';
+  if (sectionId === 'nghi-luan') {
+    return renderNghiLuanFeedback(result);
+  }
   const meta = VERDICT_META[result.verdict] || VERDICT_META.wrong;
   const rows =
     sectionId === 'cau-sai'
@@ -281,8 +416,16 @@ export function renderCard(
   let answerInnerHtml = '';
   let practiceFieldsHtml = '';
 
+  const isNghiLuan = sectionId === 'nghi-luan';
   const f1Val = escapeHtml(practiceEntry?.field1 || '');
   const f2Val = escapeHtml(practiceEntry?.field2 || '');
+
+  let numberLabel = `Câu ${item.id}`;
+  let extraMetaHtml = '';
+  let practiceToggleLabel = isPracticeOpen ? 'Ẩn khung nhập' : 'Tự nhập đáp án';
+  let answerToggleLabel = isOpen ? 'Ẩn đáp án' : 'Xem đáp án';
+  let submitLabel = 'Kiểm tra &amp; dự đoán';
+  let resetLabel = 'Xoá câu này';
 
   if (sectionId === 'cau-sai') {
     bodyHtml = `<p class="card-prompt">${escapeHtml(item.question)}</p>`;
@@ -327,7 +470,7 @@ export function renderCard(
         >${f2Val}</textarea>
       </div>
     `;
-  } else {
+  } else if (sectionId === 'lien-ket-cau') {
     const highlighted = buildHighlightedPassage(item.passage, item.highlights);
     const authorHtml = item.author
       ? `<p class="card-author">— ${escapeHtml(item.author)}</p>`
@@ -384,6 +527,72 @@ export function renderCard(
         />
       </div>
     `;
+  } else {
+    numberLabel = `Đề ${item.id}`;
+    extraMetaHtml = item.category
+      ? `<span class="badge-topic-cat">${escapeHtml(item.category)}</span>`
+      : '';
+    practiceToggleLabel = isPracticeOpen ? 'Ẩn khung viết' : 'Viết & chấm điểm';
+    answerToggleLabel = isOpen ? 'Ẩn dàn ý & mẫu' : 'Xem dàn ý & đoạn mẫu';
+    submitLabel = 'Chấm điểm đoạn văn';
+    resetLabel = 'Xoá bài viết';
+
+    const draftStats = computeEssayStats(practiceEntry?.field1 || '');
+    const sampleWords = computeEssayStats(item.sampleParagraph).wordCount;
+
+    bodyHtml = `
+      <h2 class="card-topic-title">${escapeHtml(item.topic)}</h2>
+      <div class="outline-preview" aria-label="Bố cục 3 phần">
+        <span>1. Nêu vấn đề</span>
+        <span class="outline-sep" aria-hidden="true">→</span>
+        <span>2. Triển khai</span>
+        <span class="outline-sep" aria-hidden="true">→</span>
+        <span>3. Kết luận</span>
+      </div>
+    `;
+
+    const outlineHtml = (item.outline || [])
+      .map(
+        (step) => `
+          <div class="outline-step">
+            <div class="outline-step-badge" aria-hidden="true">${step.step}</div>
+            <div class="outline-step-body">
+              <h3 class="outline-step-title">${escapeHtml(step.title)}</h3>
+              <ul class="outline-step-points">
+                ${(step.points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+
+    answerInnerHtml = `
+      <div class="answer-row">
+        <span class="answer-label">Dàn ý chi tiết theo cấu trúc chấm</span>
+        <div class="outline-timeline">${outlineHtml}</div>
+      </div>
+      <div class="answer-row">
+        <span class="answer-label">Đoạn văn mẫu tham khảo (${sampleWords} từ)</span>
+        <p class="sample-paragraph">${escapeHtml(item.sampleParagraph)}</p>
+      </div>
+    `;
+
+    practiceFieldsHtml = `
+      <div class="practice-field">
+        <div class="essay-label-row">
+          <label class="practice-label" for="p-${sectionId}-${item.id}-f1">Bài viết của bạn (1 đoạn liền mạch, 10–15 dòng)</label>
+          <span class="essay-metrics" data-essay-metrics>${draftStats.wordCount} từ · ~${draftStats.estimatedLines} dòng · ${draftStats.paragraphCount} đoạn</span>
+        </div>
+        <textarea
+          id="p-${sectionId}-${item.id}-f1"
+          class="practice-textarea practice-textarea--essay"
+          rows="8"
+          data-field="field1"
+          placeholder="Viết 1 đoạn văn nghị luận hoàn chỉnh gồm: (1) Nêu vấn đề, (2) Triển khai (giải thích, thực trạng, giải pháp), (3) Kết luận. Dùng Ctrl+Enter để chấm điểm…"
+        >${f1Val}</textarea>
+      </div>
+    `;
   }
 
   const hasResult = Boolean(practiceEntry?.result);
@@ -391,13 +600,14 @@ export function renderCard(
 
   return `
     <article
-      class="exercise-card${isOpen ? ' is-open' : ''}${isViewed ? ' is-viewed' : ''}${isPracticeOpen ? ' is-practice-open' : ''}"
+      class="exercise-card${isOpen ? ' is-open' : ''}${isViewed ? ' is-viewed' : ''}${isPracticeOpen ? ' is-practice-open' : ''}${isNghiLuan ? ' exercise-card--essay' : ''}"
       data-id="${item.id}"
       data-flip-id="${escapeHtml(flipId)}"
     >
       <div class="card-head">
         <div class="card-meta-left">
-          <span class="card-number">Câu ${item.id}</span>
+          <span class="card-number">${numberLabel}</span>
+          ${extraMetaHtml}
           ${viewedBadge}
           ${aiBadge}
         </div>
@@ -419,7 +629,7 @@ export function renderCard(
           aria-controls="${escapeHtml(practiceId)}"
         >
           <span class="btn-icon">${renderIcon('edit', 15)}</span>
-          <span>${isPracticeOpen ? 'Ẩn khung nhập' : 'Tự nhập đáp án'}</span>
+          <span>${practiceToggleLabel}</span>
         </button>
 
         <button
@@ -429,7 +639,7 @@ export function renderCard(
           aria-expanded="${isOpen ? 'true' : 'false'}"
           aria-controls="${escapeHtml(answerId)}"
         >
-          <span>${isOpen ? 'Ẩn đáp án' : 'Xem đáp án'}</span>
+          <span>${answerToggleLabel}</span>
           <span class="toggle-chevron">${renderIcon('chevronDown', 16)}</span>
         </button>
       </div>
@@ -442,11 +652,11 @@ export function renderCard(
           <div class="practice-actions">
             <button class="practice-submit-btn" type="button" data-action="check-answer">
               ${renderIcon('target', 16)}
-              <span>Kiểm tra &amp; dự đoán</span>
+              <span>${submitLabel}</span>
             </button>
             <button class="practice-reset-btn" type="button" data-action="clear-practice">
               ${renderIcon('rotateCcw', 15)}
-              <span>Xoá câu này</span>
+              <span>${resetLabel}</span>
             </button>
           </div>
           <div class="practice-feedback" ${hasResult ? '' : 'hidden'}>
