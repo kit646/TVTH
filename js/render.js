@@ -1,5 +1,5 @@
-import { renderIcon } from './sections.js';
-import { computeEssayStats } from './grader.js';
+import { renderIcon } from './sections.js?v=20261211c';
+import { computeEssayStats } from './grader.js?v=20261211c';
 
 const LETTER_RE = /\p{L}/u;
 

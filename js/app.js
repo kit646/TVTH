@@ -1,5 +1,5 @@
-import { SECTIONS, renderIcon } from './sections.js';
-import { normalizeVi, computeEssayStats, gradeCauSai, gradeLienKetCau, gradeNghiLuan } from './grader.js';
+import { SECTIONS, renderIcon } from './sections.js?v=20261211c';
+import { normalizeVi, computeEssayStats, gradeCauSai, gradeLienKetCau, gradeNghiLuan } from './grader.js?v=20261211c';
 import {
   renderTabs,
   updateTabsSelection,
@@ -14,7 +14,7 @@ import {
   renderPracticeFeedback,
   renderEmptyState,
   renderLoadError,
-} from './render.js';
+} from './render.js?v=20261211c';
 import {
   animatePageIntro,
   moveTabPill,
@@ -28,7 +28,7 @@ import {
   animateLockedTab,
   animateToastShow,
   animateToastHide,
-} from './animations.js';
+} from './animations.js?v=20261211c';
 
 const THEME_STORAGE_KEY = 'tvth-theme';
 const VIEWED_STORAGE_PREFIX = 'tvth-viewed-';
