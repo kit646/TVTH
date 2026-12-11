@@ -1,5 +1,5 @@
-import { renderIcon } from './sections.js?v=20261211c';
-import { computeEssayStats } from './grader.js?v=20261211c';
+import { renderIcon } from './sections.js?v=20261211d';
+import { computeEssayStats } from './grader.js?v=20261211d';
 
 const LETTER_RE = /\p{L}/u;
 
@@ -492,7 +492,7 @@ export function renderCard(
           class="practice-textarea"
           rows="3"
           data-field="field2"
-          placeholder="Sửa trực tiếp câu gốc ở trên cho đúng… (Ctrl+Enter để kiểm tra)"
+          placeholder="Sửa trực tiếp câu gốc ở trên cho đúng… (Enter để xác nhận, Shift+Enter xuống dòng)"
         >${f2Val}</textarea>
       </div>
     `;
@@ -615,7 +615,7 @@ export function renderCard(
           class="practice-textarea practice-textarea--essay"
           rows="8"
           data-field="field1"
-          placeholder="Viết 1 đoạn văn nghị luận hoàn chỉnh gồm: (1) Nêu vấn đề, (2) Triển khai (giải thích, thực trạng, giải pháp), (3) Kết luận. Dùng Ctrl+Enter để chấm điểm…"
+          placeholder="Viết 1 đoạn văn nghị luận hoàn chỉnh gồm: (1) Nêu vấn đề, (2) Triển khai (giải thích, thực trạng, giải pháp), (3) Kết luận. Dùng Enter để chấm điểm (Shift+Enter xuống dòng)…"
         >${f1Val}</textarea>
       </div>
     `;
@@ -631,6 +631,7 @@ export function renderCard(
       class="exercise-card${isOpen ? ' is-open' : ''}${isViewed ? ' is-viewed' : ''}${isPracticeOpen ? ' is-practice-open' : ''}${isNghiLuan ? ' exercise-card--essay' : ''}"
       data-id="${item.id}"
       data-flip-id="${escapeHtml(flipId)}"
+      tabindex="-1"
     >
       <div class="card-head">
         <div class="card-meta-left">

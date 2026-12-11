@@ -19,7 +19,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=20261211c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261211d" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Chuyển đến nội dung bài tập</a>
@@ -135,6 +135,15 @@
         <div class="chips-scroll" role="region" aria-label="Lọc theo phân loại">
           <div id="filter-chips" class="filter-chips"></div>
         </div>
+
+        <div class="kbd-bar" aria-label="Phím tắt điều hướng">
+          <div class="kbd-hints">
+            <span class="kbd-hint"><kbd>↑</kbd><kbd>↓</kbd> / <kbd>Alt+↑↓</kbd> Chuyển câu</span>
+            <span class="kbd-hint"><kbd>Enter</kbd> Xác nhận · lần 2 sang câu tiếp</span>
+            <span class="kbd-hint"><kbd>Esc</kbd> Thoát ô nhập</span>
+          </div>
+          <span id="active-card-indicator" class="kbd-active-pos" aria-live="polite" hidden></span>
+        </div>
       </div>
 
       <div id="rubric-slot"></div>
@@ -168,6 +177,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js"></script>
-  <script type="module" src="js/app.js?v=20261211c"></script>
+  <script type="module" src="js/app.js?v=20261211d"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-import { SECTIONS, renderIcon } from './sections.js?v=20261211c';
-import { normalizeVi, computeEssayStats, gradeCauSai, gradeLienKetCau, gradeNghiLuan } from './grader.js?v=20261211c';
+import { SECTIONS, renderIcon } from './sections.js?v=20261211d';
+import { normalizeVi, computeEssayStats, gradeCauSai, gradeLienKetCau, gradeNghiLuan } from './grader.js?v=20261211d';
 import {
   renderTabs,
   updateTabsSelection,
@@ -14,7 +14,7 @@ import {
   renderPracticeFeedback,
   renderEmptyState,
   renderLoadError,
-} from './render.js?v=20261211c';
+} from './render.js?v=20261211d';
 import {
   animatePageIntro,
   moveTabPill,
@@ -28,7 +28,7 @@ import {
   animateLockedTab,
   animateToastShow,
   animateToastHide,
-} from './animations.js?v=20261211c';
+} from './animations.js?v=20261211d';
 
 const THEME_STORAGE_KEY = 'tvth-theme';
 const VIEWED_STORAGE_PREFIX = 'tvth-viewed-';
@@ -55,6 +55,7 @@ const dom = {
   searchInput: document.getElementById('search-input'),
   clearSearchBtn: document.getElementById('clear-search-btn'),
   filterChips: document.getElementById('filter-chips'),
+  activeCardIndicator: document.getElementById('active-card-indicator'),
   resultsStatus: document.getElementById('results-status'),
   rubricSlot: document.getElementById('rubric-slot'),
   cardsList: document.getElementById('cards-list'),
@@ -187,6 +188,7 @@ function initSectionStates() {
       query: '',
       filter: 'all',
       mode: 'study',
+      activeCardId: items[0]?.id ?? null,
       openIds: new Set(),
       practiceOpenIds: new Set(),
       viewedIds: loadViewedIds(sec.id),
@@ -584,6 +586,123 @@ function renderCardsOnly(sectionId) {
   }
 
   updateToolbarButtons(sectionId, visibleItems);
+  syncActiveCardAfterRender(sectionId);
+}
+
+function getVisibleCards() {
+  return [...dom.cardsList.querySelectorAll('.exercise-card')];
+}
+
+function updateActiveCardIndicator(sectionId, cards = getVisibleCards()) {
+  if (!dom.activeCardIndicator) return;
+  const secState = state.sectionState[sectionId];
+  if (!cards.length || !secState) {
+    dom.activeCardIndicator.hidden = true;
+    dom.activeCardIndicator.textContent = '';
+    return;
+  }
+  const idx = Math.max(
+    0,
+    cards.findIndex((c) => Number(c.dataset.id) === secState.activeCardId)
+  );
+  const prefix = sectionId === 'nghi-luan' ? 'Đề' : 'Câu';
+  dom.activeCardIndicator.hidden = false;
+  dom.activeCardIndicator.textContent = `${prefix} ${idx + 1} / ${cards.length}`;
+}
+
+function setActiveCard(
+  cardEl,
+  { scroll = false, focusCard = false, openPractice = false, focusInput = false } = {}
+) {
+  const sectionId = state.activeSection;
+  const secState = state.sectionState[sectionId];
+  if (!cardEl || !secState) return;
+  const id = Number(cardEl.dataset.id);
+  secState.activeCardId = id;
+
+  const cards = getVisibleCards();
+  for (const c of cards) {
+    c.classList.toggle('is-kb-active', c === cardEl);
+  }
+  updateActiveCardIndicator(sectionId, cards);
+
+  if (openPractice && !secState.practiceOpenIds.has(id)) {
+    secState.practiceOpenIds.add(id);
+    syncCardPracticeDOM(cardEl, true);
+    animatePracticeToggle(cardEl, true);
+  }
+
+  if (scroll) {
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cardEl.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }
+
+  if (focusInput) {
+    const firstInput = cardEl.querySelector('[data-field="field1"]');
+    if (firstInput) {
+      window.setTimeout(() => firstInput.focus({ preventScroll: true }), 40);
+    }
+  } else if (focusCard) {
+    cardEl.focus({ preventScroll: true });
+  }
+}
+
+function syncActiveCardAfterRender(sectionId) {
+  const secState = state.sectionState[sectionId];
+  const cards = getVisibleCards();
+  if (!secState || !cards.length) {
+    if (secState) secState.activeCardId = null;
+    updateActiveCardIndicator(sectionId, cards);
+    return;
+  }
+  let target = cards.find((c) => Number(c.dataset.id) === secState.activeCardId);
+  if (!target) {
+    target = cards[0];
+    secState.activeCardId = Number(target.dataset.id);
+  }
+  for (const c of cards) {
+    c.classList.toggle('is-kb-active', c === target);
+  }
+  updateActiveCardIndicator(sectionId, cards);
+}
+
+function navigateCardByOffset(delta, { openPractice = false, focusInput = false } = {}) {
+  const sectionId = state.activeSection;
+  const secState = state.sectionState[sectionId];
+  const cards = getVisibleCards();
+  if (!secState || !cards.length) return;
+
+  let idx = cards.findIndex((c) => Number(c.dataset.id) === secState.activeCardId);
+  if (idx < 0) idx = delta >= 0 ? -1 : 0;
+  const nextIdx = Math.max(0, Math.min(cards.length - 1, idx + delta));
+  const targetCard = cards[nextIdx];
+  if (!targetCard) return;
+
+  setActiveCard(targetCard, {
+    scroll: true,
+    focusCard: !focusInput,
+    openPractice,
+    focusInput,
+  });
+}
+
+function isCardGradedAndUnchanged(cardEl) {
+  const sectionId = state.activeSection;
+  const secState = state.sectionState[sectionId];
+  if (!secState || !cardEl) return false;
+  const id = Number(cardEl.dataset.id);
+  const entry = secState.practiceData.get(id);
+  if (!entry?.result) return false;
+  const f1El = cardEl.querySelector('[data-field="field1"]');
+  const f2El = cardEl.querySelector('[data-field="field2"]');
+  const cur1 = f1El ? f1El.value : '';
+  const cur2 = f2El ? f2El.value : '';
+  return cur1 === (entry.field1 || '') && cur2 === (entry.field2 ?? '');
 }
 
 function renderActiveSectionFull() {
@@ -1197,7 +1316,15 @@ function bindEvents() {
     renderCardsOnly(sectionId);
   });
 
+  dom.cardsList.addEventListener('focusin', (e) => {
+    const cardEl = e.target.closest('.exercise-card');
+    if (cardEl) setActiveCard(cardEl);
+  });
+
   dom.cardsList.addEventListener('click', (e) => {
+    const clickedCard = e.target.closest('.exercise-card');
+    if (clickedCard) setActiveCard(clickedCard);
+
     const toggleBtn = e.target.closest('[data-action="toggle-answer"]');
     if (toggleBtn) {
       const cardEl = toggleBtn.closest('.exercise-card');
@@ -1276,13 +1403,98 @@ function bindEvents() {
   });
 
   dom.cardsList.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
+    if (e.isComposing || e.keyCode === 229) return;
     const inputEl = e.target.closest('.practice-input, .practice-textarea');
     if (!inputEl) return;
-    if (inputEl.tagName === 'TEXTAREA' && !e.ctrlKey && !e.metaKey) return;
-    e.preventDefault();
     const cardEl = inputEl.closest('.exercise-card');
-    if (cardEl) checkCardAnswer(cardEl);
+    if (!cardEl) return;
+
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isCardGradedAndUnchanged(cardEl)) {
+        navigateCardByOffset(1, { openPractice: true, focusInput: true });
+      } else {
+        checkCardAnswer(cardEl);
+      }
+      return;
+    }
+
+    if (
+      (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowRight')) ||
+      e.key === 'PageDown'
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      navigateCardByOffset(1, { openPractice: true, focusInput: true });
+      return;
+    }
+
+    if (
+      (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowLeft')) ||
+      e.key === 'PageUp'
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      navigateCardByOffset(-1, { openPractice: true, focusInput: true });
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      inputEl.blur();
+      setActiveCard(cardEl, { focusCard: true });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey) return;
+    const targetEl = e.target instanceof Element ? e.target : null;
+    if (targetEl?.closest('input, textarea, select, [contenteditable="true"], .tabs-track')) return;
+
+    if (
+      e.key === 'ArrowDown' ||
+      e.key === 'ArrowRight' ||
+      e.key === 'j' ||
+      e.key === 'J' ||
+      e.key === 'PageDown'
+    ) {
+      e.preventDefault();
+      navigateCardByOffset(1, { openPractice: false, focusInput: false });
+      return;
+    }
+
+    if (
+      e.key === 'ArrowUp' ||
+      e.key === 'ArrowLeft' ||
+      e.key === 'k' ||
+      e.key === 'K' ||
+      e.key === 'PageUp'
+    ) {
+      e.preventDefault();
+      navigateCardByOffset(-1, { openPractice: false, focusInput: false });
+      return;
+    }
+
+    if (e.key === 'Enter' && !e.shiftKey) {
+      if (targetEl?.closest('button, a')) return;
+      const cards = getVisibleCards();
+      if (!cards.length) return;
+      e.preventDefault();
+      const secState = state.sectionState[state.activeSection];
+      const targetCard =
+        cards.find((c) => Number(c.dataset.id) === secState?.activeCardId) || cards[0];
+      const id = Number(targetCard.dataset.id);
+      if (secState?.practiceOpenIds.has(id)) {
+        if (isCardGradedAndUnchanged(targetCard)) {
+          navigateCardByOffset(1, { openPractice: true, focusInput: true });
+        } else {
+          checkCardAnswer(targetCard);
+        }
+      } else {
+        setActiveCard(targetCard, { scroll: true, openPractice: true, focusInput: true });
+      }
+    }
   });
 
   if (typeof ResizeObserver === 'function') {

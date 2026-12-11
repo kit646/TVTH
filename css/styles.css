@@ -760,6 +760,62 @@ button {
   opacity: 0.85;
 }
 
+/* Keyboard Navigation Hint Bar */
+.kbd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+
+.kbd-hints {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kbd-bar kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kbd-active-pos {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.kbd-active-pos[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .kbd-bar {
+    display: none;
+  }
+}
+
 /* Status Line */
 .results-status {
   margin: 16px 2px 12px;
@@ -798,8 +854,17 @@ button {
   }
 }
 
+.exercise-card:focus {
+  outline: none;
+}
+
 .exercise-card.is-viewed {
   border-color: var(--border-strong);
+}
+
+.exercise-card.is-kb-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-card);
 }
 
 .card-head {
