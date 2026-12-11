@@ -213,6 +213,28 @@ export function renderPracticeBadge(result) {
   return `<span class="badge-verdict badge-verdict--${escapeHtml(result.verdict)}">${renderIcon(meta.icon, 13)}<span>${meta.shortLabel}${suffix}</span></span>`;
 }
 
+export function hasPracticeContent(sectionId, entry, item = null) {
+  if (!entry) return false;
+  if (entry.result) return true;
+  if (sectionId === 'nghi-luan') {
+    return Boolean((entry.field1 || '').trim());
+  }
+  if (sectionId === 'cau-sai') {
+    const f1 = (entry.field1 || '').trim();
+    const f2 = (entry.field2 || '').trim();
+    const defaultQ = (item?.question || '').trim();
+    const f2Changed = Boolean(f2) && f2 !== defaultQ;
+    return Boolean(f1 || f2Changed);
+  }
+  return Boolean((entry.field1 || '').trim() || (entry.field2 || '').trim());
+}
+
+export function syncCardClearBtn(cardEl, hasSaved) {
+  const clearBtn = cardEl.querySelector('.quick-clear-btn');
+  if (!clearBtn) return;
+  clearBtn.hidden = !hasSaved;
+}
+
 export function syncCardVerdictBadge(cardEl, result) {
   const rightMeta = cardEl.querySelector('.card-meta-right');
   if (!rightMeta) return;
@@ -418,14 +440,18 @@ export function renderCard(
 
   const isNghiLuan = sectionId === 'nghi-luan';
   const f1Val = escapeHtml(practiceEntry?.field1 || '');
-  const f2Val = escapeHtml(practiceEntry?.field2 || '');
+  const rawF2 =
+    sectionId === 'cau-sai'
+      ? (practiceEntry?.field2 ?? item.question ?? '')
+      : (practiceEntry?.field2 || '');
+  const f2Val = escapeHtml(rawF2);
 
   let numberLabel = `Câu ${item.id}`;
   let extraMetaHtml = '';
   let practiceToggleLabel = isPracticeOpen ? 'Ẩn khung nhập' : 'Tự nhập đáp án';
   let answerToggleLabel = isOpen ? 'Ẩn đáp án' : 'Xem đáp án';
   let submitLabel = 'Kiểm tra &amp; dự đoán';
-  let resetLabel = 'Xoá câu này';
+  let resetLabel = 'Xoá đáp án câu này';
 
   if (sectionId === 'cau-sai') {
     bodyHtml = `<p class="card-prompt">${escapeHtml(item.question)}</p>`;
@@ -464,9 +490,9 @@ export function renderCard(
         <textarea
           id="p-${sectionId}-${item.id}-f2"
           class="practice-textarea"
-          rows="2"
+          rows="3"
           data-field="field2"
-          placeholder="Nhập lại câu đã sửa hoàn chỉnh… (Ctrl+Enter để kiểm tra)"
+          placeholder="Sửa trực tiếp câu gốc ở trên cho đúng… (Ctrl+Enter để kiểm tra)"
         >${f2Val}</textarea>
       </div>
     `;
@@ -535,7 +561,7 @@ export function renderCard(
     practiceToggleLabel = isPracticeOpen ? 'Ẩn khung viết' : 'Viết & chấm điểm';
     answerToggleLabel = isOpen ? 'Ẩn dàn ý & mẫu' : 'Xem dàn ý & đoạn mẫu';
     submitLabel = 'Chấm điểm đoạn văn';
-    resetLabel = 'Xoá bài viết';
+    resetLabel = 'Xoá bài viết này';
 
     const draftStats = computeEssayStats(practiceEntry?.field1 || '');
     const sampleWords = computeEssayStats(item.sampleParagraph).wordCount;
@@ -596,6 +622,8 @@ export function renderCard(
   }
 
   const hasResult = Boolean(practiceEntry?.result);
+  const hasSaved = hasPracticeContent(sectionId, practiceEntry, item);
+  const quickClearLabel = isNghiLuan ? 'Xoá bài' : 'Xoá đáp án';
   const feedbackHtml = hasResult ? renderPracticeFeedback(sectionId, practiceEntry.result) : '';
 
   return `
@@ -642,6 +670,17 @@ export function renderCard(
           <span>${answerToggleLabel}</span>
           <span class="toggle-chevron">${renderIcon('chevronDown', 16)}</span>
         </button>
+
+        <button
+          class="quick-clear-btn"
+          type="button"
+          data-action="clear-practice"
+          aria-label="${escapeHtml(resetLabel)}"
+          ${hasSaved ? '' : 'hidden'}
+        >
+          <span class="btn-icon">${renderIcon('trash', 15)}</span>
+          <span>${quickClearLabel}</span>
+        </button>
       </div>
 
       <div id="${escapeHtml(practiceId)}" class="card-practice" ${isPracticeOpen ? '' : 'hidden'}>
@@ -655,7 +694,7 @@ export function renderCard(
               <span>${submitLabel}</span>
             </button>
             <button class="practice-reset-btn" type="button" data-action="clear-practice">
-              ${renderIcon('rotateCcw', 15)}
+              ${renderIcon('trash', 15)}
               <span>${resetLabel}</span>
             </button>
           </div>

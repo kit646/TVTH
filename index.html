@@ -78,7 +78,10 @@
             <span id="summary-exact" class="summary-pill summary-pill--exact">Đúng: 0</span>
             <span id="summary-close" class="summary-pill summary-pill--close">Gần đúng: 0</span>
             <span id="summary-wrong" class="summary-pill summary-pill--wrong">Chưa đúng: 0</span>
-            <button id="reset-practice-btn" class="text-action-btn" type="button">Xoá bài làm</button>
+            <span id="summary-draft" class="summary-pill summary-pill--draft" hidden>Nháp: 0</span>
+            <button id="clear-wrong-btn" class="text-action-btn" type="button" hidden>Xoá câu chưa đúng</button>
+            <button id="reset-practice-btn" class="text-action-btn" type="button">Xoá bài phần này</button>
+            <button id="clear-all-sections-btn" class="text-action-btn text-action-btn--danger" type="button" hidden>Xoá cả 3 phần</button>
           </div>
         </div>
 
@@ -105,6 +108,10 @@
             <button id="restore-order-btn" class="action-btn action-btn--ghost" type="button" hidden>
               <span class="btn-icon" aria-hidden="true"></span>
               <span class="btn-label">Thứ tự gốc</span>
+            </button>
+            <button id="clear-section-answers-btn" class="action-btn action-btn--danger" type="button" hidden>
+              <span class="btn-icon" aria-hidden="true"></span>
+              <span class="btn-label">Xoá đáp án (0)</span>
             </button>
           </div>
         </div>
@@ -150,6 +157,14 @@
       <p>Ôn tập Tiếng Việt Thực Hành · Dữ liệu trích từ bộ bài tập học phần.</p>
     </div>
   </footer>
+
+  <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undo-toast-msg" class="undo-toast-msg"></span>
+    <button id="undo-toast-btn" class="undo-toast-btn" type="button">
+      <span class="btn-icon" aria-hidden="true"></span>
+      <span>Hoàn tác</span>
+    </button>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js"></script>

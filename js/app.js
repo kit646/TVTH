@@ -7,8 +7,10 @@ import {
   renderNghiLuanRubricBanner,
   renderCard,
   createCardElement,
+  hasPracticeContent,
   syncCardViewedBadge,
   syncCardVerdictBadge,
+  syncCardClearBtn,
   renderPracticeFeedback,
   renderEmptyState,
   renderLoadError,
@@ -24,6 +26,8 @@ import {
   animateProgress,
   animateListFlip,
   animateLockedTab,
+  animateToastShow,
+  animateToastHide,
 } from './animations.js';
 
 const THEME_STORAGE_KEY = 'tvth-theme';
@@ -47,6 +51,7 @@ const dom = {
   toggleAllBtn: document.getElementById('toggle-all-btn'),
   shuffleBtn: document.getElementById('shuffle-btn'),
   restoreOrderBtn: document.getElementById('restore-order-btn'),
+  clearSectionAnswersBtn: document.getElementById('clear-section-answers-btn'),
   searchInput: document.getElementById('search-input'),
   clearSearchBtn: document.getElementById('clear-search-btn'),
   filterChips: document.getElementById('filter-chips'),
@@ -59,10 +64,21 @@ const dom = {
   summaryExact: document.getElementById('summary-exact'),
   summaryClose: document.getElementById('summary-close'),
   summaryWrong: document.getElementById('summary-wrong'),
+  summaryDraft: document.getElementById('summary-draft'),
+  clearWrongBtn: document.getElementById('clear-wrong-btn'),
   resetPracticeBtn: document.getElementById('reset-practice-btn'),
+  clearAllSectionsBtn: document.getElementById('clear-all-sections-btn'),
+  undoToast: document.getElementById('undo-toast'),
+  undoToastMsg: document.getElementById('undo-toast-msg'),
+  undoToastBtn: document.getElementById('undo-toast-btn'),
   datalistCauSai: document.getElementById('datalist-cau-sai'),
   datalistLienKetCau: document.getElementById('datalist-lien-ket-cau'),
 };
+
+let undoTimer = null;
+let lastUndoSnapshot = null;
+let confirmAllTimer = null;
+let isConfirmingClearAll = false;
 
 function loadPracticeData(sectionId) {
   try {
@@ -150,6 +166,12 @@ function initStaticIcons() {
   dom.clearSearchBtn.innerHTML = renderIcon('close', 16);
   dom.shuffleBtn.querySelector('.btn-icon').innerHTML = renderIcon('shuffle', 16);
   dom.restoreOrderBtn.querySelector('.btn-icon').innerHTML = renderIcon('order', 16);
+  if (dom.clearSectionAnswersBtn) {
+    dom.clearSectionAnswersBtn.querySelector('.btn-icon').innerHTML = renderIcon('trash', 16);
+  }
+  if (dom.undoToastBtn) {
+    dom.undoToastBtn.querySelector('.btn-icon').innerHTML = renderIcon('undo', 15);
+  }
   dom.modeStudyBtn.querySelector('.btn-icon').innerHTML = renderIcon('eye', 15);
   dom.modePracticeBtn.querySelector('.btn-icon').innerHTML = renderIcon('edit', 15);
 }
@@ -188,22 +210,66 @@ function populateDatalists() {
   }
 }
 
+function getItemById(sectionId, id) {
+  const items = state.datasets[sectionId]?.items;
+  if (!items) return null;
+  return items.find((it) => it.id === id) || null;
+}
+
+function countSectionAnswers(sectionId) {
+  const secState = state.sectionState[sectionId];
+  const counts = { total: 0, exact: 0, close: 0, wrong: 0, draft: 0 };
+  if (!secState) return counts;
+
+  for (const [id, entry] of secState.practiceData.entries()) {
+    const item = getItemById(sectionId, id);
+    if (!hasPracticeContent(sectionId, entry, item)) continue;
+    counts.total++;
+    if (!entry?.result) {
+      counts.draft++;
+    } else if (entry.result.verdict === 'exact') {
+      counts.exact++;
+    } else if (entry.result.verdict === 'close') {
+      counts.close++;
+    } else {
+      counts.wrong++;
+    }
+  }
+  return counts;
+}
+
+function countAllSectionsAnswers() {
+  let total = 0;
+  for (const sec of getEnabledSections()) {
+    total += countSectionAnswers(sec.id).total;
+  }
+  return total;
+}
+
+function resetConfirmAllClear() {
+  window.clearTimeout(confirmAllTimer);
+  confirmAllTimer = null;
+  isConfirmingClearAll = false;
+  if (dom.clearAllSectionsBtn) {
+    dom.clearAllSectionsBtn.classList.remove('is-confirming');
+    const allTotal = countAllSectionsAnswers();
+    dom.clearAllSectionsBtn.textContent = `Xoá cả 3 phần (${allTotal})`;
+  }
+}
+
 function updatePracticeSummaryUI(sectionId) {
   const secState = state.sectionState[sectionId];
   if (!secState || !dom.practiceSummary) return;
 
-  let exact = 0;
-  let close = 0;
-  let wrong = 0;
-  for (const entry of secState.practiceData.values()) {
-    if (!entry?.result) continue;
-    if (entry.result.verdict === 'exact') exact++;
-    else if (entry.result.verdict === 'close') close++;
-    else wrong++;
-  }
-
+  const { total, exact, close, wrong, draft } = countSectionAnswers(sectionId);
+  const allTotal = countAllSectionsAnswers();
   const totalChecked = exact + close + wrong;
-  dom.practiceSummary.hidden = totalChecked === 0;
+
+  dom.practiceSummary.hidden = total === 0 && allTotal === 0;
+  dom.summaryExact.hidden = totalChecked === 0;
+  dom.summaryClose.hidden = totalChecked === 0;
+  dom.summaryWrong.hidden = totalChecked === 0;
+
   if (sectionId === 'nghi-luan') {
     dom.summaryExact.textContent = `Tốt (≥7.5đ): ${exact}`;
     dom.summaryClose.textContent = `Khá/TB: ${close}`;
@@ -212,6 +278,37 @@ function updatePracticeSummaryUI(sectionId) {
     dom.summaryExact.textContent = `Đúng: ${exact}`;
     dom.summaryClose.textContent = `Gần đúng: ${close}`;
     dom.summaryWrong.textContent = `Chưa đúng: ${wrong}`;
+  }
+
+  if (dom.summaryDraft) {
+    dom.summaryDraft.hidden = draft === 0;
+    dom.summaryDraft.textContent = `Nháp: ${draft}`;
+  }
+
+  if (dom.clearWrongBtn) {
+    dom.clearWrongBtn.hidden = wrong === 0;
+    dom.clearWrongBtn.textContent =
+      sectionId === 'nghi-luan'
+        ? `Xoá đề cần thêm ý (${wrong})`
+        : `Xoá câu chưa đúng (${wrong})`;
+  }
+
+  dom.resetPracticeBtn.hidden = total === 0;
+  dom.resetPracticeBtn.textContent = `Xoá bài phần này (${total})`;
+
+  if (dom.clearAllSectionsBtn) {
+    dom.clearAllSectionsBtn.hidden = allTotal === 0;
+    if (!isConfirmingClearAll) {
+      dom.clearAllSectionsBtn.textContent = `Xoá cả 3 phần (${allTotal})`;
+    }
+  }
+
+  if (dom.clearSectionAnswersBtn) {
+    dom.clearSectionAnswersBtn.hidden = total === 0;
+    const labelEl = dom.clearSectionAnswersBtn.querySelector('.btn-label');
+    if (labelEl) {
+      labelEl.textContent = `Xoá đáp án (${total})`;
+    }
   }
 }
 
@@ -368,6 +465,39 @@ function syncCardPracticeDOM(cardEl, isPracticeOpen) {
   }
 }
 
+function syncCardPracticeEntryDOM(cardEl, sectionId, entry, { forceInputs = false, item = null } = {}) {
+  const cardItem = item || getItemById(sectionId, Number(cardEl.dataset.id));
+  const defaultF2 = sectionId === 'cau-sai' ? (cardItem?.question || '') : '';
+  const f1El = cardEl.querySelector('[data-field="field1"]');
+  const f2El = cardEl.querySelector('[data-field="field2"]');
+  if (f1El && (forceInputs || document.activeElement !== f1El)) {
+    f1El.value = entry?.field1 || '';
+  }
+  if (f2El && (forceInputs || document.activeElement !== f2El)) {
+    f2El.value = entry?.field2 ?? defaultF2;
+  }
+
+  const metricsEl = cardEl.querySelector('[data-essay-metrics]');
+  if (metricsEl) {
+    const s = computeEssayStats(entry?.field1 || '');
+    metricsEl.textContent = `${s.wordCount} từ · ~${s.estimatedLines} dòng · ${s.paragraphCount} đoạn`;
+  }
+
+  const feedbackEl = cardEl.querySelector('.practice-feedback');
+  if (feedbackEl) {
+    if (entry?.result) {
+      feedbackEl.innerHTML = renderPracticeFeedback(sectionId, entry.result);
+      feedbackEl.hidden = false;
+    } else {
+      feedbackEl.innerHTML = '';
+      feedbackEl.hidden = true;
+    }
+  }
+
+  syncCardVerdictBadge(cardEl, entry?.result || null);
+  syncCardClearBtn(cardEl, hasPracticeContent(sectionId, entry, cardItem));
+}
+
 function renderCardsOnly(sectionId) {
   const secState = state.sectionState[sectionId];
   const visibleItems = getFilteredItems(sectionId);
@@ -398,7 +528,7 @@ function renderCardsOnly(sectionId) {
         let cardEl = existingById.get(item.id);
         if (cardEl) {
           syncCardViewedBadge(cardEl, isViewed);
-          syncCardVerdictBadge(cardEl, practiceEntry?.result || null);
+          syncCardPracticeEntryDOM(cardEl, sectionId, practiceEntry, { forceInputs: false, item });
 
           const wasOpen = cardEl.classList.contains('is-open');
           if (wasOpen !== isOpen) {
@@ -505,6 +635,7 @@ function switchSection(targetId, { updateHash = true } = {}) {
   const target = getSectionConfig(targetId);
   if (!target.enabled || target.id === state.activeSection) return;
 
+  resetConfirmAllClear();
   state.activeSection = target.id;
   if (updateHash && window.location.hash !== `#${target.id}`) {
     history.pushState(null, '', `#${target.id}`);
@@ -596,6 +727,7 @@ function checkCardAnswer(cardEl) {
   }
 
   syncCardVerdictBadge(cardEl, result);
+  syncCardClearBtn(cardEl, true);
   updatePracticeSummaryUI(sectionId);
 
   if (!secState.viewedIds.has(id)) {
@@ -613,32 +745,173 @@ function checkCardAnswer(cardEl) {
   }
 }
 
+function clonePracticeMap(map) {
+  const cloned = new Map();
+  if (!map) return cloned;
+  for (const [k, v] of map.entries()) {
+    cloned.set(k, {
+      field1: v?.field1 || '',
+      field2: v?.field2 || '',
+      result: v?.result ? JSON.parse(JSON.stringify(v.result)) : null,
+    });
+  }
+  return cloned;
+}
+
+function hideUndoToast() {
+  window.clearTimeout(undoTimer);
+  undoTimer = null;
+  lastUndoSnapshot = null;
+  animateToastHide(dom.undoToast);
+}
+
+function showUndoToast(message, snapshots) {
+  if (!dom.undoToast || !dom.undoToastMsg) return;
+  window.clearTimeout(undoTimer);
+  lastUndoSnapshot = { message, snapshots };
+  dom.undoToastMsg.textContent = message;
+  animateToastShow(dom.undoToast);
+  undoTimer = window.setTimeout(() => {
+    hideUndoToast();
+  }, 6000);
+}
+
+function syncVisibleCardsForSection(sectionId, forceInputs = true) {
+  const secState = state.sectionState[sectionId];
+  if (!secState) return;
+  dom.cardsList.querySelectorAll('.exercise-card').forEach((cardEl) => {
+    const id = Number(cardEl.dataset.id);
+    syncCardPracticeEntryDOM(cardEl, sectionId, secState.practiceData.get(id) || null, { forceInputs });
+  });
+}
+
+function restoreUndoSnapshot() {
+  if (!lastUndoSnapshot) return;
+  const { snapshots } = lastUndoSnapshot;
+  for (const snap of snapshots) {
+    const secState = state.sectionState[snap.sectionId];
+    if (!secState) continue;
+    secState.practiceData = clonePracticeMap(snap.entries);
+    savePracticeData(snap.sectionId, secState.practiceData);
+  }
+  resetConfirmAllClear();
+  updatePracticeSummaryUI(state.activeSection);
+  syncVisibleCardsForSection(state.activeSection);
+  hideUndoToast();
+}
+
 function clearCardPractice(cardEl) {
   const id = Number(cardEl.dataset.id);
   const sectionId = state.activeSection;
   const secState = state.sectionState[sectionId];
   if (!secState) return;
 
+  const item = getItemById(sectionId, id);
+  const prevEntry = secState.practiceData.get(id);
+  const prevSnapshot = hasPracticeContent(sectionId, prevEntry, item)
+    ? clonePracticeMap(secState.practiceData)
+    : null;
+
   secState.practiceData.delete(id);
   savePracticeData(sectionId, secState.practiceData);
+  syncCardPracticeEntryDOM(cardEl, sectionId, null, { forceInputs: true, item });
+  resetConfirmAllClear();
+  updatePracticeSummaryUI(sectionId);
 
-  const f1El = cardEl.querySelector('[data-field="field1"]');
-  const f2El = cardEl.querySelector('[data-field="field2"]');
-  if (f1El) f1El.value = '';
-  if (f2El) f2El.value = '';
-
-  const metricsEl = cardEl.querySelector('[data-essay-metrics]');
-  if (metricsEl) metricsEl.textContent = '0 từ · ~0 dòng · 0 đoạn';
-
-  const feedbackEl = cardEl.querySelector('.practice-feedback');
-  if (feedbackEl) {
-    feedbackEl.innerHTML = '';
-    feedbackEl.hidden = true;
+  if (prevSnapshot) {
+    showUndoToast(
+      `Đã xoá ${sectionId === 'nghi-luan' ? 'bài viết Đề' : 'đáp án Câu'} ${id}.`,
+      [{ sectionId, entries: prevSnapshot }]
+    );
   }
 
-  syncCardVerdictBadge(cardEl, null);
+  if (secState.practiceOpenIds.has(id)) {
+    const f1El = cardEl.querySelector('[data-field="field1"]');
+    if (f1El) f1El.focus();
+  }
+}
+
+function clearWrongAnswers() {
+  const sectionId = state.activeSection;
+  const secState = state.sectionState[sectionId];
+  if (!secState) return;
+
+  const wrongIds = [];
+  for (const [id, entry] of secState.practiceData.entries()) {
+    if (entry?.result?.verdict === 'wrong') {
+      wrongIds.push(id);
+    }
+  }
+  if (!wrongIds.length) return;
+
+  const snapshots = [{ sectionId, entries: clonePracticeMap(secState.practiceData) }];
+  for (const id of wrongIds) {
+    secState.practiceData.delete(id);
+  }
+  savePracticeData(sectionId, secState.practiceData);
+  resetConfirmAllClear();
   updatePracticeSummaryUI(sectionId);
-  if (f1El) f1El.focus();
+  syncVisibleCardsForSection(sectionId);
+  showUndoToast(
+    sectionId === 'nghi-luan'
+      ? `Đã xoá ${wrongIds.length} bài cần thêm ý.`
+      : `Đã xoá ${wrongIds.length} câu chưa đúng.`,
+    snapshots
+  );
+}
+
+function clearSectionAnswers() {
+  const sectionId = state.activeSection;
+  const secState = state.sectionState[sectionId];
+  if (!secState) return;
+
+  const { total } = countSectionAnswers(sectionId);
+  if (total === 0) return;
+
+  const snapshots = [{ sectionId, entries: clonePracticeMap(secState.practiceData) }];
+  secState.practiceData.clear();
+  savePracticeData(sectionId, secState.practiceData);
+  resetConfirmAllClear();
+  updatePracticeSummaryUI(sectionId);
+  syncVisibleCardsForSection(sectionId);
+  showUndoToast(
+    `Đã xoá ${total} bài làm ở phần ${getSectionConfig(sectionId).label}.`,
+    snapshots
+  );
+}
+
+function clearAllSectionsAnswers() {
+  const allTotal = countAllSectionsAnswers();
+  if (allTotal === 0) return;
+
+  if (!isConfirmingClearAll) {
+    isConfirmingClearAll = true;
+    if (dom.clearAllSectionsBtn) {
+      dom.clearAllSectionsBtn.classList.add('is-confirming');
+      dom.clearAllSectionsBtn.textContent = 'Bấm lần nữa để xoá cả 3 phần';
+    }
+    window.clearTimeout(confirmAllTimer);
+    confirmAllTimer = window.setTimeout(() => {
+      resetConfirmAllClear();
+    }, 4000);
+    return;
+  }
+
+  const snapshots = [];
+  for (const sec of getEnabledSections()) {
+    const secState = state.sectionState[sec.id];
+    if (!secState) continue;
+    if (countSectionAnswers(sec.id).total > 0) {
+      snapshots.push({ sectionId: sec.id, entries: clonePracticeMap(secState.practiceData) });
+    }
+    secState.practiceData.clear();
+    savePracticeData(sec.id, secState.practiceData);
+  }
+
+  resetConfirmAllClear();
+  updatePracticeSummaryUI(state.activeSection);
+  syncVisibleCardsForSection(state.activeSection);
+  showUndoToast(`Đã xoá toàn bộ ${allTotal} bài làm ở cả 3 phần.`, snapshots);
 }
 
 function handleModeChange(nextMode) {
@@ -900,28 +1173,19 @@ function bindEvents() {
   dom.modeStudyBtn.addEventListener('click', () => handleModeChange('study'));
   dom.modePracticeBtn.addEventListener('click', () => handleModeChange('practice'));
 
-  dom.resetPracticeBtn.addEventListener('click', () => {
-    const sectionId = state.activeSection;
-    const secState = state.sectionState[sectionId];
-    if (!secState) return;
-    secState.practiceData.clear();
-    savePracticeData(sectionId, secState.practiceData);
-    updatePracticeSummaryUI(sectionId);
-    dom.cardsList.querySelectorAll('.exercise-card').forEach((cardEl) => {
-      const f1El = cardEl.querySelector('[data-field="field1"]');
-      const f2El = cardEl.querySelector('[data-field="field2"]');
-      if (f1El) f1El.value = '';
-      if (f2El) f2El.value = '';
-      const metricsEl = cardEl.querySelector('[data-essay-metrics]');
-      if (metricsEl) metricsEl.textContent = '0 từ · ~0 dòng · 0 đoạn';
-      const feedbackEl = cardEl.querySelector('.practice-feedback');
-      if (feedbackEl) {
-        feedbackEl.innerHTML = '';
-        feedbackEl.hidden = true;
-      }
-      syncCardVerdictBadge(cardEl, null);
-    });
-  });
+  dom.resetPracticeBtn.addEventListener('click', clearSectionAnswers);
+  if (dom.clearSectionAnswersBtn) {
+    dom.clearSectionAnswersBtn.addEventListener('click', clearSectionAnswers);
+  }
+  if (dom.clearWrongBtn) {
+    dom.clearWrongBtn.addEventListener('click', clearWrongAnswers);
+  }
+  if (dom.clearAllSectionsBtn) {
+    dom.clearAllSectionsBtn.addEventListener('click', clearAllSectionsAnswers);
+  }
+  if (dom.undoToastBtn) {
+    dom.undoToastBtn.addEventListener('click', restoreUndoSnapshot);
+  }
 
   dom.resetProgressBtn.addEventListener('click', () => {
     const sectionId = state.activeSection;
@@ -982,10 +1246,25 @@ function bindEvents() {
     const secState = state.sectionState[sectionId];
     if (!secState) return;
 
-    const prev = secState.practiceData.get(id) || { field1: '', field2: '', result: null };
+    const item = getItemById(sectionId, id);
+    const defaultF2 = sectionId === 'cau-sai' ? (item?.question || '') : '';
+    const f1El = cardEl.querySelector('[data-field="field1"]');
+    const f2El = cardEl.querySelector('[data-field="field2"]');
+    const prev = secState.practiceData.get(id) || {
+      field1: f1El ? f1El.value : '',
+      field2: f2El ? f2El.value : defaultF2,
+      result: null,
+    };
     const next = { ...prev, [fieldEl.dataset.field]: fieldEl.value };
-    secState.practiceData.set(id, next);
+    const hasSaved = hasPracticeContent(sectionId, next, item);
+    if (hasSaved) {
+      secState.practiceData.set(id, next);
+    } else {
+      secState.practiceData.delete(id);
+    }
     savePracticeData(sectionId, secState.practiceData);
+    syncCardClearBtn(cardEl, hasSaved);
+    updatePracticeSummaryUI(sectionId);
 
     if (sectionId === 'nghi-luan' && fieldEl.dataset.field === 'field1') {
       const metricsEl = cardEl.querySelector('[data-essay-metrics]');

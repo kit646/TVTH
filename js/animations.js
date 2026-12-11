@@ -627,3 +627,41 @@ export function animateLockedTab(tabEl, tooltipEl) {
       );
   }
 }
+
+export function animateToastShow(toastEl) {
+  if (!toastEl) return;
+  toastEl.hidden = false;
+  if (!gsap) return;
+  gsap.killTweensOf(toastEl);
+  gsap.fromTo(
+    toastEl,
+    { autoAlpha: 0, y: isReducedMotion ? 0 : 14 },
+    {
+      autoAlpha: 1,
+      y: 0,
+      duration: isReducedMotion ? 0.14 : 0.24,
+      ease: 'power2.out',
+      force3D: true,
+      clearProps: 'transform',
+    }
+  );
+}
+
+export function animateToastHide(toastEl) {
+  if (!toastEl || toastEl.hidden) return;
+  if (!gsap) {
+    toastEl.hidden = true;
+    return;
+  }
+  gsap.killTweensOf(toastEl);
+  gsap.to(toastEl, {
+    autoAlpha: 0,
+    y: isReducedMotion ? 0 : 10,
+    duration: isReducedMotion ? 0.12 : 0.18,
+    ease: 'power2.in',
+    onComplete: () => {
+      toastEl.hidden = true;
+      gsap.set(toastEl, { clearProps: 'transform,opacity,visibility' });
+    },
+  });
+}

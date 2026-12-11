@@ -491,6 +491,16 @@ button {
   border-color: var(--error-border);
 }
 
+.summary-pill[hidden] {
+  display: none;
+}
+
+.summary-pill--draft {
+  color: var(--ink-muted);
+  background: var(--surface-muted);
+  border-color: var(--border);
+}
+
 .toolbar-top {
   display: flex;
   align-items: center;
@@ -536,6 +546,26 @@ button {
 .text-action-btn:hover {
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+.text-action-btn[hidden] {
+  display: none;
+}
+
+.text-action-btn--danger {
+  color: var(--error);
+}
+
+.text-action-btn--danger:hover {
+  color: var(--error);
+  background: var(--error-soft);
+}
+
+.text-action-btn--danger.is-confirming {
+  color: var(--error);
+  background: var(--error-soft);
+  border: 1px solid var(--error-border);
+  font-weight: 600;
 }
 
 .progress-track {
@@ -592,6 +622,22 @@ button {
 
 .action-btn--ghost {
   background: transparent;
+}
+
+.action-btn[hidden] {
+  display: none;
+}
+
+.action-btn--danger {
+  color: var(--error);
+  border-color: var(--error-border);
+  background: var(--error-soft);
+}
+
+.action-btn--danger:hover {
+  background: var(--error-soft);
+  border-color: var(--error);
+  color: var(--error);
 }
 
 .btn-icon {
@@ -962,6 +1008,33 @@ button {
   transform: rotate(180deg);
 }
 
+.quick-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  margin-left: auto;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.quick-clear-btn[hidden] {
+  display: none;
+}
+
+.quick-clear-btn:hover {
+  background: var(--error-soft);
+  border-color: var(--error-border);
+  color: var(--error);
+}
+
 /* Practice Input Area */
 .card-practice {
   overflow: hidden;
@@ -1087,9 +1160,9 @@ button {
 }
 
 .practice-reset-btn:hover {
-  background: var(--surface-muted);
-  color: var(--ink);
-  border-color: var(--border-strong);
+  background: var(--error-soft);
+  color: var(--error);
+  border-color: var(--error-border);
 }
 
 .practice-feedback {
@@ -1823,6 +1896,59 @@ button {
   }
 }
 
+/* Undo Toast */
+.undo-toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+  z-index: 40;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: min(480px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-tooltip);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.undo-toast[hidden] {
+  display: none;
+}
+
+.undo-toast-msg {
+  line-height: 1.4;
+}
+
+.undo-toast-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--bg) 24%, transparent);
+  background: color-mix(in srgb, var(--bg) 12%, transparent);
+  color: var(--bg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.undo-toast-btn:hover {
+  background: color-mix(in srgb, var(--bg) 22%, transparent);
+}
+
 @media (max-width: 480px) {
   .container {
     padding-inline: 14px;
@@ -1875,9 +2001,19 @@ button {
   }
 
   .toggle-practice-btn,
-  .toggle-answer-btn {
+  .toggle-answer-btn,
+  .quick-clear-btn {
     flex: 1 1 100%;
     justify-content: center;
+    margin-left: 0;
+  }
+
+  .undo-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    width: auto;
+    max-width: none;
   }
 
   .mode-switch {
